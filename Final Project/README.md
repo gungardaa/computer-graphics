@@ -122,7 +122,7 @@ The project includes two custom Shader Graphs used by scene objects.
 
 | Shader Graph | Visual effect and exposed parameters | Project file |
 | --- | --- | --- |
-| `SG_FireflyGlow` | Pulsing glow. The exposed `GlowColor` drives Base Color and is multiplied by `Sine Time` for Emission. Its material is applied to 71 firefly glow objects. | `Assets/Art/Generated/WorldPolish/SG_FireflyGlow.shadergraph` and `M_FireflyGlow.mat` |
+| `SG_FireflyGlow` | Pulsing green abdomen glow. The exposed `GlowColor` drives Base Color and Emission on 71 firefly glow objects. | `Assets/Art/Generated/WorldPolish/SG_FireflyGlow.shadergraph` and `M_FireflyGlow.mat` |
 | `SG_PondWater` | Pond surface with exposed `WaterColor` and `BumpMap` inputs. The pond material uses a normal map. `PondWaterAnimator` scrolls the normal texture at runtime. | `Assets/Art/Generated/WorldPolish/SG_PondWater.shadergraph` and `M_PondWater.mat` |
 
 ![Firefly Shader Graph, with GlowColor connected to Base Color and Emission](Documentation/ShaderProfiler/SG_FireflyGlow.png)
@@ -133,9 +133,9 @@ The project includes two custom Shader Graphs used by scene objects.
 
 The scene uses Unity Particle Systems for continuous and interaction-driven effects. The campfire uses flame, spark, and smoke particles with a flickering Point Light. The fountain uses continuous water jets and mist. The watering can emits a short burst of water particles when the player waters a plant. The campfire and fountain effects respond to interaction, and watering triggers the spray and plant response.
 
-Night fireflies, glowing lamps, and emissive materials add smaller ambient effects. The firefly groups are intentionally hidden during daytime and enabled at night. `SG_FireflyGlow` drives the visible firefly body color as well as its emission, while `FireflyWander` animates the glow at runtime. The fountain uses a scrolling water material for its surface motion.
+Night fireflies, glowing lamps, and emissive materials add smaller ambient effects. Firefly groups are hidden during daytime and enabled at night. Each firefly has a visible 3D thorax, head, and wings made from shared meshes, with a smaller Shader Graph glow behind the body. `FireflyWander` animates the flight, facing, and pulse. The firefly body and wing renderers do not cast shadows. The fountain uses a scrolling water material for its surface motion.
 
-![Garden firefly bodies visible during nighttime play](Documentation/ShaderProfiler/Fireflies_Night_Close.png)
+![Garden firefly glow and night lighting during play](Documentation/ShaderProfiler/Fireflies_Night_Close.png)
 
 ### Interactions
 
@@ -179,6 +179,8 @@ Each isolated run changes one shadow setting and records 300 frames in Editor Pl
 In these single captures, none of the isolated changes lowered median Main Thread Active Time. With all four changes together, the median was 3.7% higher than baseline. The p95 stayed below the 16.67 ms budget in every profile, but this Editor run does not demonstrate a main-thread performance gain from the shadow changes. Treat these figures as a comparison of the captured runs, not as a repeatable build benchmark.
 
 GPU Frame Time is not used for the conclusion because the counter returned zero in 7.4–15.6% of analyzed frames, depending on the profile. The measurements were taken in the Editor and include Editor overhead. The saved Game View images are 1280×720 exports. The rendered Game View resolution was not fixed during capture.
+
+The firefly body and wing renderers were added after these Profiler captures, so the timings below do not include their nighttime rendering cost.
 
 The screenshot shows the Unity Profiler with the combined four-setting capture loaded.
 
