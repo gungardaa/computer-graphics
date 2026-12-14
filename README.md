@@ -46,7 +46,7 @@ Open `practicum9/P09_10_Table-Lamp.blend` or `practicum10/P10_10_Table-Lamp.blen
 
 ## Open the Unity final project
 
-In Unity Hub, add the `Final Project` folder with Unity Editor `6000.6.11f1`, then open `Assets/Scenes/Cabin_Main.unity`. Press Play in the Editor to explore the scene. The [Final Project README](Final%20Project/README.md) explains the controls, requirements, assets, and design.
+In Unity Hub, add the `final-project` folder with Unity Editor `6000.6.11f1`, then open `Assets/Scenes/Cabin_Main.unity`. Press Play in the Editor to explore the scene. The [project README](final-project/README.md) explains the controls, requirements, assets, and design.
 
 ## Repository structure
 
@@ -54,6 +54,6 @@ In Unity Hub, add the `Final Project` folder with Unity Editor `6000.6.11f1`, th
 practicum1/ … practicum7/   Browser graphics assignments
 practicum9/ practicum10/   Blender modeling and texturing
 midterm/                   Three.js Meteor Defense game
-Final Project/             Unity URP Pinehaven Cabin project
+final-project/             Unity URP Pinehaven Cabin project
 scripts/                   Browser portfolio build script
 ```
