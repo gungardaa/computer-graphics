@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practicum 6 - Three.js Mini 3D Scene - Computer Graphics</title>
-  <meta name="description" content="Practicum 6. A Mini 3D Scene built with Three.js covering scene plus camera plus renderer plus geometry plus material plus light plus shadow plus animation." />
+  <title>Practicum 6 | Three.js Mini 3D Scene | Computer Graphics</title>
+  <meta name="description" content="A Three.js scene with geometry, materials, lighting, shadows, and animation. Explore the camera and rendering controls in the interactive demos." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,18 +31,16 @@
       <span class="eyebrow">Practicum 6</span>
       <h1>Three.js Mini 3D Scene</h1>
       <p class="lead">
-        Meetings 2 through 5 built 3D by hand with buffers plus shaders plus
-        matrices. This page keeps every idea and hands the heavy lifting to
-        Three.js as a thin layer above WebGL. One cube plus one sphere plus one
-        ground plane share one light rig plus one shadow chain plus one delta
-        driven loop. Everything below runs live.
+        Practicums 2 through 5 built 3D scenes with raw WebGL, buffers, shaders,
+        and matrices. Here, Three.js handles that setup so the focus can shift to
+        geometry, materials, lighting, shadows, and animation.
       </p>
       <div class="req-strip">
         <span class="req-chip"><b>Three.js</b> scene</span>
         <span class="req-chip"><b>60</b> degree camera</span>
-        <span class="req-chip"><b>Box</b> plus <b>Sphere</b> plus <b>Plane</b></span>
+        <span class="req-chip"><b>Box</b>, <b>Sphere</b>, and <b>Plane</b></span>
         <span class="req-chip"><b>4</b> materials tested</span>
-        <span class="req-chip"><b>Ambient</b> plus <b>Directional</b></span>
+        <span class="req-chip"><b>Ambient</b> and <b>Directional</b> light</span>
         <span class="req-chip"><b>Shadow</b> chain on</span>
         <span class="req-chip"><b>Delta</b> animation</span>
         <span class="req-chip"><b>8</b> challenge labs</span>
@@ -56,10 +54,9 @@
         <h2>The Stage</h2>
       </div>
       <p class="explain">
-        This is the full Mini 3D Scene from the module. A Lambert cube spins on
-        the left and a Phong sphere floats on the right and both throw shadows
-        onto a Lambert ground over a glowing grid. The panel drives all eleven
-        trials without leaving this canvas. Each button names its live state.
+        A Lambert cube and a Phong sphere rotate above a Lambert ground plane.
+        Both cast shadows onto the grid. Use the controls to explore the scene's
+        geometry, materials, lighting, and camera settings.
       </p>
 
       <div class="control-split">
@@ -67,11 +64,11 @@
       <div class="panel-grid">
         <div class="panel-cell"><span class="panel-label">Segments</span><select id="selSeg" aria-label="Sphere segments"><option value="low">Low</option><option value="med" selected>Med</option><option value="high">High</option></select></div>
         <div class="panel-cell"><span class="panel-label">Cube mat</span><select id="selCMat" aria-label="Cube material"><option value="basic">Basic</option><option value="lambert" selected>Lambert</option></select></div>
-        <div class="panel-cell"><span class="panel-label">Sphere</span><button class="tool-btn" id="btnNormal">Sphere. Phong</button></div>
-        <div class="panel-cell"><span class="panel-label">Lights</span><button class="tool-btn" id="btnLight">Lights. On</button></div>
+        <div class="panel-cell"><span class="panel-label">Sphere</span><button class="tool-btn" id="btnNormal">Phong sphere</button></div>
+        <div class="panel-cell"><span class="panel-label">Lights</span><button class="tool-btn" id="btnLight">Lights on</button></div>
         <div class="panel-cell"><span class="panel-label">FOV</span><select id="selFov" aria-label="Camera FOV"><option value="35">35</option><option value="60" selected>60</option><option value="90">90</option></select></div>
         <div class="panel-cell"><span class="panel-label">Dir power</span><select id="selDir" aria-label="Directional power"><option value="0.3">0.3</option><option value="1">1.0</option><option value="2" selected>2.0</option><option value="4">4.0</option></select></div>
-        <div class="panel-cell"><span class="panel-label">Shadow</span><button class="tool-btn" id="btnShRen">Shadow. On</button></div>
+        <div class="panel-cell"><span class="panel-label">Shadow</span><button class="tool-btn" id="btnShRen">Shadows on</button></div>
         <div class="panel-cell"><span class="panel-label">Pause</span><button class="tool-btn" id="btnPause">Pause</button></div>
       </div>
       </div>
@@ -87,12 +84,12 @@
       </div>
       <div class="dock">
         <div class="tool-group" aria-label="Shadow links">
-          <button class="tool-btn" id="btnShCast">Casters. On</button>
-          <button class="tool-btn" id="btnShRecv">Ground. On</button>
+          <button class="tool-btn" id="btnShCast">Object shadows on</button>
+          <button class="tool-btn" id="btnShRecv">Ground shadow on</button>
         </div>
         <div class="tool-group" aria-label="Loop modes">
-          <button class="tool-btn" id="btnDelta">Delta. On</button>
-          <button class="tool-btn" id="btnProj">Aspect. On</button>
+          <button class="tool-btn" id="btnDelta">Delta time on</button>
+          <button class="tool-btn" id="btnProj">Aspect ratio on</button>
         </div>
       </div>
       </div>
@@ -112,7 +109,7 @@
         <div class="tele"><span>Camera</span><b id="teleCam">--</b></div>
       </div>
 
-      <p class="canvas-hint">Focus the canvas then press Space to pause. Drag the sliders to reshape the cube and the light. Flip cube Basic against Lambert with lights off to feel trial 3.</p>
+      <p class="canvas-hint">Focus the canvas and press Space to pause. Use the sliders to adjust the cube and the lights. Switch the cube between Basic and Lambert materials with the lights off to compare them.</p>
 
       <div class="stage-panels">
         <div class="side-block">
@@ -122,18 +119,18 @@
         <div class="side-block">
           <h3 class="side-title">How it works</h3>
           <ul class="ticks">
-            <li>Geometry answers shape and material answers shading and mesh joins both.</li>
-            <li>Position plus rotation plus scale build the model matrix behind the scenes.</li>
-            <li>One clock shares delta across all nine canvases on this page.</li>
+            <li>Geometry defines the shape, while the material controls how its surface looks.</li>
+            <li>Position, rotation, and scale combine into the model matrix.</li>
+            <li>One animation clock supplies delta time to each scene.</li>
           </ul>
         </div>
         <div class="side-block">
           <h3 class="side-title">Try this</h3>
           <ul class="ticks">
-            <li>Set segments Low then High and watch vertex count jump in Live data.</li>
-            <li>Kill lights with Basic cube to see why Basic never needs light.</li>
-            <li>Turn Aspect off then resize the window to break the image on purpose.</li>
-            <li>Flip Delta off to feel fixed step judder on fast screens.</li>
+            <li>Set the sphere segments to Low, then High, and compare the vertex counts.</li>
+            <li>Choose the Basic cube material and turn off the lights to see how it differs from Lambert.</li>
+            <li>Turn off aspect correction and resize the window to see the scene stretch.</li>
+            <li>Turn off delta time to compare fixed-step animation.</li>
           </ul>
         </div>
       </div>
@@ -149,8 +146,8 @@
             <h2>Extra geometry</h2>
           </div>
           <p class="explain">
-            Cylinder plus cone plus torus stand apart with own materials and own
-            poses. All three share one light rig plus one ground plus one grid.
+            A cylinder, cone, and torus each have their own material and position.
+            They share the same lights, ground, and grid.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -158,7 +155,7 @@
               <div class="gl-hud" id="hudA">extra</div>
             </div>
           </div>
-          <p class="canvas-hint">Just watch. Poses never overlap so shadows stay readable.</p>
+          <p class="canvas-hint">The shapes stay apart, so you can see each shadow clearly.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataA"></div>
@@ -178,8 +175,8 @@
             <h2>Material gallery</h2>
           </div>
           <p class="explain">
-            One sphere shape four times with Basic plus Normal plus Lambert plus
-            Phong side by side. Same geometry feeds all four meshes in a row.
+            The same sphere geometry appears with Basic, Normal, Lambert, and Phong
+            materials so you can compare their shading side by side.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -187,7 +184,7 @@
               <div class="gl-hud" id="hudB">mats</div>
             </div>
           </div>
-          <p class="canvas-hint">Only Basic stays bright when lights dim. The rest need light.</p>
+          <p class="canvas-hint">Basic and Normal materials ignore the scene lights. Lambert and Phong use them for shading.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataB"></div>
@@ -207,13 +204,13 @@
             <h2>Ortho camera</h2>
           </div>
           <p class="explain">
-            Second camera in orthographic mode. Flip projection while focused and
-            both cameras track resize without skew.
+            Compare perspective and orthographic cameras. Both adjust to the canvas
+            size without stretching the scene.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Camera mode">
-              <button class="tool-btn" id="btnPersp">View. Perspective</button>
-              <button class="tool-btn" id="btnOrtho">View. Ortho</button>
+              <button class="tool-btn" id="btnPersp">Perspective view</button>
+              <button class="tool-btn" id="btnOrtho">Orthographic view</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -222,7 +219,7 @@
               <div class="gl-hud" id="hudC">persp</div>
             </div>
           </div>
-          <p class="canvas-hint">Focus then press P. Flip only touches this lab.</p>
+          <p class="canvas-hint">Focus the canvas and press P to switch cameras in this lab.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataC"></div>
@@ -230,8 +227,8 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Ortho frustum derives from aspect so resize never skews.</li>
-              <li>The buttons name the live camera like the stage does.</li>
+              <li>The orthographic frustum follows the canvas aspect ratio to keep the scene in proportion.</li>
+              <li>The label shows which camera is active.</li>
             </ul>
           </div>
         </article>
@@ -242,12 +239,12 @@
             <h2>Orbiting light</h2>
           </div>
           <p class="explain">
-            Directional light circles the pair while a small marker shows its live
-            seat. Shading plus shadow sweep with the marker.
+            A marker follows the orbiting directional light. Watch the shadows and
+            shading change as it moves.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Orbit toggle">
-              <button class="tool-btn" id="btnOrbit">Orbit. On</button>
+              <button class="tool-btn" id="btnOrbit">Orbit on</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -265,7 +262,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>Angle advances with delta on a circle of radius 4.</li>
-              <li>Marker copies the light seat every frame.</li>
+              <li>The marker follows the light each frame.</li>
             </ul>
           </div>
         </article>
@@ -276,14 +273,14 @@
             <h2>Shadow quality</h2>
           </div>
           <p class="explain">
-            Same shadow chain at three map sizes. Higher means crisper edges at
-            higher cost. Scene scale stays fixed so edges compare fairly.
+            Compare three shadow map sizes with the scene scale held constant.
+            Larger maps produce sharper edges but use more memory.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Shadow map size">
-              <button class="tool-btn" data-shadow="512">Map. 512</button>
-              <button class="tool-btn" data-shadow="1024">Map. 1024</button>
-              <button class="tool-btn" data-shadow="2048">Map. 2048</button>
+              <button class="tool-btn" data-shadow="512">512 pixels</button>
+              <button class="tool-btn" data-shadow="1024">1024 pixels</button>
+              <button class="tool-btn" data-shadow="2048">2048 pixels</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -292,7 +289,7 @@
               <div class="gl-hud" id="hudE">1024</div>
             </div>
           </div>
-          <p class="canvas-hint">Size swap disposes the old map so the new one takes over.</p>
+          <p class="canvas-hint">Choose a size to replace the current shadow map.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataE"></div>
@@ -300,8 +297,8 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Map size sets memory plus detail in one move.</li>
-              <li>1024 is the sweet seat for this scene scale.</li>
+              <li>Higher resolution uses more memory and gives sharper shadows.</li>
+              <li>1024 pixels works well at this scene scale.</li>
             </ul>
           </div>
         </article>
@@ -312,9 +309,8 @@
             <h2>Scene readout</h2>
           </div>
           <p class="explain">
-            Full HUD with camera seat plus object count plus triangle count plus
-            FPS plus live materials. Triangle count reads renderer info after each
-            draw.
+            This panel reports the camera position, object and triangle counts,
+            frame rate, and active materials.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -322,7 +318,7 @@
               <div class="gl-hud" id="hudF">info</div>
             </div>
           </div>
-          <p class="canvas-hint">FPS smooths delta so the number stays calm.</p>
+          <p class="canvas-hint">The frame rate is averaged to make it easier to read.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataF"></div>
@@ -331,7 +327,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>Triangle count reads renderer info after each draw.</li>
-              <li>Abstraction still costs real triangles behind the call.</li>
+              <li>Three.js objects are still made of triangles.</li>
             </ul>
           </div>
         </article>
@@ -342,8 +338,8 @@
             <h2>Pause toggle</h2>
           </div>
           <p class="explain">
-            Event key Space flips motion once per press while the loop keeps
-            drawing. One boolean gates updates and never gates rendering.
+            Space toggles movement while the render loop continues drawing the
+            scene. This keeps the image visible while it is paused.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Pause toggle">
@@ -356,7 +352,7 @@
               <div class="gl-hud" id="hudG">run</div>
             </div>
           </div>
-          <p class="canvas-hint">Focus then press Space. Button mirrors the same flag.</p>
+          <p class="canvas-hint">Focus the canvas and press Space, or use the button to pause and resume.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataG"></div>
@@ -364,8 +360,8 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Key repeat guards so held Space flips once.</li>
-              <li>Rendering continues while motion holds still.</li>
+              <li>A key repeat guard stops held Space from toggling more than once.</li>
+              <li>The scene keeps rendering while its objects are paused.</li>
             </ul>
           </div>
         </article>
@@ -376,8 +372,8 @@
             <h2>Drive the cube</h2>
           </div>
           <p class="explain">
-            State keys glide the cube on arrows and twist it on Q plus E with delta
-            timing. Held key set reads every frame so diagonals work.
+            Use the arrow keys to move the cube and Q or E to rotate it. The held
+            keys are checked each frame, so diagonal movement works too.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Reset cube">
@@ -390,7 +386,7 @@
               <div class="gl-hud" id="hudH">drive</div>
             </div>
           </div>
-          <p class="canvas-hint">Focus then hold arrows to glide and Q plus E to twist.</p>
+          <p class="canvas-hint">Focus the canvas, then hold the arrow keys to move or Q and E to rotate.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataH"></div>
@@ -399,7 +395,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>Motion scales with delta and clamps to the ground.</li>
-              <li>Blur clears held keys so motion never sticks.</li>
+              <li>Moving the pointer away clears held keys so the cube does not keep moving.</li>
             </ul>
           </div>
         </article>
@@ -410,7 +406,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="footer-copy">Practicum 6 by Arda Nareswara - Computer Graphics - Practicum projects</p>
+      <p class="footer-copy">© 2026 Arda Nareswara · Computer Graphics · Practicum projects</p>
     </div>
   </footer>
 

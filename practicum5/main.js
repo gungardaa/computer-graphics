@@ -442,11 +442,11 @@ function toggleOrbit() {
 }
 
 function paintTexS() {
-  paintText("btnTexModeS", "Texture: " + (S.texSrc === "photo" ? "On" : "Off"), S.texSrc === "photo");
+  paintText("btnTexModeS", S.texSrc === "photo" ? "Photo texture" : "Checker texture", S.texSrc === "photo");
 }
 
 function paintOrbitS() {
-  paintText("btnOrbitModeS", "Orbit: " + (S.orbit ? "On" : "Off"), S.orbit);
+  paintText("btnOrbitModeS", S.orbit ? "Orbit on" : "Orbit off", S.orbit);
 }
 
 function paintSelect(id, value) {
@@ -486,19 +486,19 @@ function paintText(id, text, isOn) {
 }
 
 function paintTex() {
-  paintText("btnTexMode", "Texture: " + (labA.texSrc === "photo" ? "Photo" : "Checker"), labA.texSrc === "photo");
+  paintText("btnTexMode", labA.texSrc === "photo" ? "Photo texture" : "Checker pattern", labA.texSrc === "photo");
 }
 
 function paintScale() {
-  paintText("btnScaleMode", "Scale: " + (labD.nonUniform ? "Stretched" : "Uniform"), labD.nonUniform);
+  paintText("btnScaleMode", labD.nonUniform ? "Non-uniform scale" : "Uniform scale", labD.nonUniform);
 }
 
 function paintNM() {
-  paintText("btnMatrixMode", "Matrix: " + (labD.correctNM ? "Correct" : "Naive"), !labD.correctNM);
+  paintText("btnMatrixMode", labD.correctNM ? "Correct normal matrix" : "Naive normal matrix", !labD.correctNM);
 }
 
 function paintOrbitE() {
-  paintText("btnOrbitMode", "Orbit: " + (labE.orbit ? "On" : "Off"), labE.orbit);
+  paintText("btnOrbitMode", labE.orbit ? "Orbit on" : "Orbit off", labE.orbit);
 }
 
 function paintMip() {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <title>Practicum 5 - Textured and Lit Cube Playground - Computer Graphics</title>
+  <title>Practicum 5 | Textured and Lit Cube Playground | Computer Graphics</title>
   <meta name="description" content="Practicum 5. An interactive WebGL2 playground for surface normals, ambient plus diffuse plus specular lighting, texture sampling, filtering, wrapping, and light control.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,11 +32,9 @@
       <span class="eyebrow">Practicum 5</span>
       <h1>Textured and Lit Cube Playground</h1>
       <p class="lead">
-        Practicum 4 answered where an object is. This one answers how its surface
-        looks. Every vertex now carries a position plus a normal plus a UV pair.
-        The vertex shader moves all three into place. The fragment shader samples
-        a texture and adds ambient plus diffuse plus specular light. Every panel
-        below runs that full chain live.
+        Practicum 4 moved objects through 3D space. This practicum adds surface
+        normals and UV coordinates, which the shaders use to calculate lighting
+        and sample a texture.
       </p>
       <div class="req-strip">
         <span class="req-chip"><b>WebGL2</b> context</span>
@@ -57,10 +55,9 @@
         <h2>The Stage</h2>
       </div>
       <p class="explain">
-        This is the main bench. One cube spins on its own while you move the
-        light around it. The geometry never changes. Only light direction, camera
-        position, and sampling settings change, and the HUD reports every value
-        back each frame.
+        The cube rotates while you adjust the light, camera, and texture settings.
+        Its geometry stays the same, so you can focus on how these settings affect
+        the surface and its shading.
       </p>
 
       <div class="control-split">
@@ -70,8 +67,8 @@
         <div class="panel-cell"><span class="panel-label">Filter</span><select id="selFilter" aria-label="Texture filtering"><option value="LINEAR">Linear</option><option value="NEAREST">Nearest</option></select></div>
         <div class="panel-cell"><span class="panel-label">Wrap</span><select id="selWrap" aria-label="Texture wrapping"><option value="0">Repeat</option><option value="1">Clamp</option><option value="2">Mirror</option></select></div>
         <div class="panel-cell"><span class="panel-label">Mipmap</span><select id="selMipS" aria-label="Mipmap filtering mode"><option value="0">Off</option><option value="1">Linear</option><option value="2">Nearest</option></select></div>
-        <div class="panel-cell"><span class="panel-label">Texture</span><button class="tool-btn" id="btnTexModeS">Texture: Off</button></div>
-        <div class="panel-cell"><span class="panel-label">Orbit</span><button class="tool-btn" id="btnOrbitModeS">Orbit: Off</button></div>
+        <div class="panel-cell"><span class="panel-label">Texture</span><button class="tool-btn" id="btnTexModeS">Checker texture</button></div>
+        <div class="panel-cell"><span class="panel-label">Orbit</span><button class="tool-btn" id="btnOrbitModeS">Orbit off</button></div>
         <div class="panel-cell"><span class="panel-label">Pause</span><button class="tool-btn" id="btnPause">Pause</button></div>
         <div class="panel-cell"><span class="panel-label">Reset</span><button class="tool-btn" id="btnReset">Reset</button></div>
       </div>
@@ -109,7 +106,7 @@
         <div class="tele"><span>Camera</span><b id="teleCam">--</b></div>
       </div>
 
-      <p class="canvas-hint">Arrow keys move the light on X and Y. W moves it closer and S pulls it back. I and J and K and L move the camera. U moves it closer and O pulls it back. A raises ambient and Z lowers it. Bracket keys change UV scale. Minus and Plus change shininess. Sliders mirror all nine values both ways and dropdowns mirror shading plus filtering plus wrapping plus mipmap. F flips shading and T flips filtering and G flips wrapping and V flips texture and M flips mipmap and N flips scale and B flips normal matrix and Y flips orbit and 1 and 2 and 3 flip light parts and 0 flips lighting and X flips normalize and R resets and Space pauses.</p>
+      <p class="canvas-hint">Use the arrow keys, W, and S to move the light. Use I, J, K, and L to move the camera, then U and O to adjust its distance. A and Z change ambient light. The brackets adjust UV scale, while Minus and Plus change shininess. Press F to change shading, T to change filtering, G to change wrapping, V to toggle the texture, M to change mipmapping, N to change scale, B to switch the normal matrix, Y to toggle the light orbit, 1, 2, and 3 to toggle light components, 0 to toggle lighting, X to normalize the normals, R to reset, or Space to pause.</p>
 
       <div class="stage-panels">
         <div class="side-block">
@@ -119,9 +116,9 @@
         <div class="side-block">
           <h3 class="side-title">How it works</h3>
           <ul class="ticks">
-            <li>Position finds the surface. Normal faces the light. UV picks the texel.</li>
+            <li>Position locates the surface, normals set its direction, and UVs select a texture sample.</li>
             <li>Held keys move light and camera every frame with delta time.</li>
-            <li>Single press keys flip one setting each and never repeat.</li>
+            <li>Each shortcut changes one setting at a time.</li>
           </ul>
         </div>
         <div class="side-block">
@@ -147,13 +144,12 @@
             <h2>Image texture</h2>
           </div>
           <p class="explain">
-            The stage can sample two sources. The checker is drawn in code so the
-            page works offline. The photo loads from the local assets folder. Both
-            flow through the same sampler and the same lighting.
+            The cube can use a procedural checker pattern or a photo from the local
+            assets folder. Both textures use the same sampling and lighting settings.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Texture source">
-              <button class="tool-btn" id="btnTexMode">Texture: Photo</button>
+              <button class="tool-btn" id="btnTexMode">Photo texture</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -162,7 +158,7 @@
               <div class="gl-hud" id="hudA">texture</div>
             </div>
           </div>
-          <p class="canvas-hint">This cube locks to the photo once it loads. Flip to compare both sources under fixed light.</p>
+          <p class="canvas-hint">Once the photo loads, switch between it and the checker pattern to compare them under the same light.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="texStatus"></div>
@@ -170,7 +166,7 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>The button names the live source and swaps only this cube.</li>
+              <li>The button shows which texture is active and only changes this cube.</li>
               <li>The photo needs a local server. The checker always works.</li>
               <li>Filtering and wrapping apply to both sources alike.</li>
             </ul>
@@ -184,16 +180,16 @@
             <h2>Scale and normal matrix</h2>
           </div>
           <p class="explain">
-            Stretching a cube with plain rotation math tilts its normals away from
-            the surface. The inverse transpose matrix keeps them square. This lab
-            shows both paths on the same stretched cube.
+            Scaling a cube also changes how its surface normals should be transformed.
+            The inverse-transpose matrix handles that correctly. Compare it with the
+            simpler method on the same stretched cube.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Scale mode">
-              <button class="tool-btn" id="btnScaleMode">Scale: Uniform</button>
+              <button class="tool-btn" id="btnScaleMode">Uniform scale</button>
             </div>
             <div class="tool-group" aria-label="Normal matrix mode">
-              <button class="tool-btn" id="btnMatrixMode">Matrix: Correct</button>
+              <button class="tool-btn" id="btnMatrixMode">Correct normal matrix</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -210,7 +206,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>The stretch button drives only this cube.</li>
-              <li>The matrix button swaps correct with naive here.</li>
+              <li>Switch between the inverse-transpose and naive normal matrices.</li>
               <li>Naive lighting looks skewed on stretched faces.</li>
             </ul>
           </div>
@@ -222,12 +218,12 @@
             <h2>Light orbit</h2>
           </div>
           <p class="explain">
-            The point light can circle the cube on its own. Toggle orbit and the
-            brightness sweeps each face in turn. Toggle back for manual control.
+            Let the point light orbit the cube to move the highlight across its faces.
+            Turn off orbit to move the light yourself.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Orbit actions">
-              <button class="tool-btn" id="btnOrbitMode">Orbit: Off</button>
+              <button class="tool-btn" id="btnOrbitMode">Orbit off</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -244,7 +240,7 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Off and On drive only this orbit. The button names the live state.</li>
+              <li>The button shows whether the light is moving around the cube.</li>
               <li>Orbit writes light X and Z from sine and cosine.</li>
               <li>Diffuse and specular follow the moving direction.</li>
             </ul>
@@ -257,9 +253,8 @@
             <h2>Light parts toggle</h2>
           </div>
           <p class="explain">
-            Each lighting term can be cut alone. Kill ambient to see pure direct
-            light. Kill diffuse to see glow plus shine. Kill specular to drop the
-            highlight only.
+            Toggle the ambient, diffuse, and specular terms one at a time to see how
+            each changes the cube's appearance.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Component toggles">
@@ -283,8 +278,8 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>The three buttons flip only this cube.</li>
-              <li>Texture stays on so the base color never lies.</li>
-              <li>All three off leaves black plus checker edges.</li>
+              <li>The texture stays visible while you toggle the lighting terms.</li>
+              <li>With all three off, only the checker pattern remains visible.</li>
             </ul>
           </div>
         </article>
@@ -295,16 +290,16 @@
             <h2>Mipmap filtering</h2>
           </div>
           <p class="explain">
-            Plain LINEAR samples one level. Mipmap modes blend levels by distance.
-            This lab parks its camera far back so the gap between modes is easy
-            to read on the small checker.
+            Ordinary linear filtering samples one texture level. Mipmapping blends
+            between levels based on distance. The camera stays far from the cube so
+            the differences are easier to see.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Mipmap mode">
               <select id="selMip" aria-label="Mipmap filtering mode">
-                <option value="0">Mipmap: Off</option>
-                <option value="1">Mipmap: Linear</option>
-                <option value="2">Mipmap: Nearest</option>
+                <option value="0">Off</option>
+                <option value="1">Linear</option>
+                <option value="2">Nearest</option>
               </select>
             </div>
           </div>
@@ -321,9 +316,9 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>The dropdown steps only this cube. The far cube calms under mipmaps.</li>
-              <li>The far cube shimmers under plain modes and calms under mipmaps.</li>
-              <li>Min filter carries the mode. Mag filter stays plain.</li>
+              <li>The dropdown changes mipmapping for this cube.</li>
+              <li>Far-away textures shimmer less when mipmapping is enabled.</li>
+              <li>Mipmapping affects minification. Magnification keeps its regular filter.</li>
             </ul>
           </div>
         </article>
@@ -335,7 +330,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="footer-copy">Practicum 5 by Arda Nareswara - Computer Graphics - Practicum projects</p>
+      <p class="footer-copy">© 2026 Arda Nareswara · Computer Graphics · Practicum projects</p>
     </div>
   </footer>
 

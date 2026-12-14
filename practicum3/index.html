@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <title>Practicum 3 · Transformation Playground · Computer Graphics</title>
+  <title>Practicum 3 | Transformation Playground | Computer Graphics</title>
   <meta name="description" content="Practicum 3. An interactive WebGL2 playground for translation, rotation, scaling, matrix order, pivot, parent child, and orbit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,9 +32,9 @@
       <span class="eyebrow">Practicum 3</span>
       <h1>Transformation Playground</h1>
       <p class="lead">
-        Practicum 3 is about moving shapes without touching their points.
-        Every triangle below keeps the same local numbers.
-        One small 3 by 3 matrix does all the moving and turning and stretching on the GPU.
+        This practicum uses 3 by 3 matrices to transform 2D shapes. The triangle
+        vertices stay fixed in local space while each matrix controls position,
+        rotation, and scale.
       </p>
       <div class="req-strip">
         <span class="req-chip"><b>WebGL2</b> context</span>
@@ -55,9 +55,8 @@
         <h2>The Stage</h2>
       </div>
       <p class="explain">
-        This is the main bench. The cyan triangle answers to you.
-        The orange one moves on its own.
-        Both share one triangle shape and only their matrices differ.
+        Move the cyan triangle with the controls. The orange triangle animates on its
+        own. Both use the same vertex data, with a different matrix for each one.
       </p>
 
       <div class="dock">
@@ -87,7 +86,7 @@
         <div class="tele"><span>Order</span><b id="teleOrder">--</b></div>
       </div>
 
-      <p class="canvas-hint">Click the canvas to place the cyan triangle there. Arrow keys slide it. Q and E turn it. Plus and minus stretch it evenly. Z and X stretch it wide. C and V stretch it tall. R resets. T flips the order. Keys 1 2 3 jump to presets. Space pauses.</p>
+      <p class="canvas-hint">Click the canvas to move the cyan triangle. Use the arrow keys to move it, Q and E to rotate it, and the scale keys to resize it. Press R to reset, T to change the transform order, or 1, 2, and 3 to select a preset. Space pauses the animation.</p>
 
       <div class="stage-panels">
         <div class="side-block">
@@ -98,7 +97,7 @@
           <h3 class="side-title">How it works</h3>
           <ul class="ticks">
             <li>Local points stay fixed in one buffer all the time.</li>
-            <li>Each frame builds a fresh matrix from position plus angle plus scale.</li>
+            <li>Each frame builds a matrix from position, angle, and scale.</li>
             <li>The matrix rides to the shader as one uniform per draw.</li>
           </ul>
         </div>
@@ -106,7 +105,7 @@
           <h3 class="side-title">Controls</h3>
           <ul class="ticks">
             <li>Continuous keys read every frame with delta time.</li>
-            <li>Single press keys reset and flip and pause.</li>
+            <li>Single press keys reset the scene, change the order, or pause.</li>
             <li>Click writes position straight from the mouse.</li>
           </ul>
         </div>
@@ -123,9 +122,9 @@
             <h2>Order changes everything</h2>
           </div>
           <p class="explain">
-            Same numbers and two orders side by side.
-            The cyan triangle spins where it stands.
-            The orange one travels around the middle instead.
+            These triangles use the same position, angle, and scale. Changing the
+            order of their matrix operations makes one spin in place while the other
+            circles the middle.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -133,7 +132,7 @@
               <div class="gl-hud" id="hudOrder">order</div>
             </div>
           </div>
-          <p class="canvas-hint">Just watch. Left spins in place while right orbits.</p>
+          <p class="canvas-hint">Watch how the operation order changes each triangle's path.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataOrder"></div>
@@ -143,7 +142,7 @@
             <ul class="ticks">
               <li>Left uses translate times rotate times scale.</li>
               <li>Right uses rotate times translate.</li>
-              <li>Same input numbers and a different picture.</li>
+              <li>The operation order determines whether a triangle spins or orbits.</li>
             </ul>
           </div>
         </article>
@@ -154,8 +153,8 @@
             <h2>Door hinge</h2>
           </div>
           <p class="explain">
-            A door swings on its hinge, marked by the bright dot.
-            The math shifts the hinge to the origin, turns, then shifts back.
+            The bright dot marks the door's hinge. The transformation moves the hinge
+            to the origin, rotates the door, then moves it back into place.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -163,7 +162,7 @@
               <div class="gl-hud" id="hudDoor">hinge</div>
             </div>
           </div>
-          <p class="canvas-hint">Just watch. The panel swings around the bright dot.</p>
+          <p class="canvas-hint">The panel swings around the bright dot.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataDoor"></div>
@@ -181,12 +180,12 @@
         <article class="lab-card" id="lab-family">
           <div class="challenge-header">
             <span class="ch-num">LAB C</span>
-            <h2>Family plus orbit</h2>
+            <h2>Parent and child motion</h2>
           </div>
           <p class="explain">
-            Two ideas in one view.
-            The small mint triangle is a child of the cyan one and follows its parent everywhere.
-            The orange triangle circles the middle by turning a shifted shape.
+            The mint triangle is a child of the cyan triangle, so it follows its
+            parent. The orange triangle circles the middle by rotating around a
+            shifted position.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -194,7 +193,7 @@
               <div class="gl-hud" id="hudFamily">family</div>
             </div>
           </div>
-          <p class="canvas-hint">Just watch. The child rides along and the outer one loops.</p>
+          <p class="canvas-hint">The child follows its parent as the outer triangle circles the middle.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataFamily"></div>
@@ -215,9 +214,8 @@
             <h2>Matrix readout</h2>
           </div>
           <p class="explain">
-            This card shows the actual numbers behind the stage.
-            Nine values decide where the cyan triangle lands.
-            Open the console to see the same matrix as a table.
+            See the nine values in the cyan triangle's matrix. The console also shows
+            them arranged as a matrix for easier reading.
           </p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
@@ -226,7 +224,7 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Three columns hold turn plus scale plus shift.</li>
+              <li>The columns combine rotation, scale, and translation.</li>
               <li>The last row stays fixed for flat shapes.</li>
               <li>Degree values turn into radians before the math.</li>
             </ul>
@@ -234,7 +232,7 @@
           <div class="side-block">
             <h3 class="side-title">Try this</h3>
             <ul class="ticks">
-              <li>Press M to log the live matrix to the console.</li>
+              <li>Press M to print the current matrix in the console.</li>
               <li>Compare the readout before and after T.</li>
               <li>Watch the middle column swing as you turn.</li>
             </ul>

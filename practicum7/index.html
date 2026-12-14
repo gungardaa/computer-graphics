@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practicum 7 - Three.js Interactive 3D Application - Computer Graphics</title>
-  <meta name="description" content="Practicum 7. An interactive 3D application with Three.js covering scene graph, parent child hierarchy, PBR materials, an imported animated GLB, raycasting, hover, click selection, and environment lighting." />
+  <title>Practicum 7 | Interactive Three.js Scene | Computer Graphics</title>
+  <meta name="description" content="Explore a Three.js scene with an animated GLB robot, parent and child objects, PBR materials, raycasting, and environment lighting." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,22 +31,18 @@
       <span class="eyebrow">Practicum 7</span>
       <h1>Interactive 3D Prototype</h1>
       <p class="lead">
-        Meeting 6 built a static Mini 3D Scene. This page turns it into an
-        interactive application. One group shows parent and child hierarchy
-        with live local and world readouts. One sphere shows roughness and
-        metalness against a procedural environment. One imported GLB robot
-        brings real hierarchy plus skinning plus fourteen animation clips.
-        OrbitControls explores the scene while raycasting links the pointer to
-        the objects, so hover and click each hold their own state. Every
-        experiment below runs live in one stage.
+        This practicum turns the Three.js scene from Practicum 6 into an
+        interactive demo. Explore a parent and child hierarchy, adjust a PBR
+        material, and control an animated GLB robot. Orbit the camera and use
+        hover or clicks to interact with the scene.
       </p>
       <div class="req-strip">
         <span class="req-chip"><b>Three.js</b> scene</span>
         <span class="req-chip"><b>Orbit</b> controls with limits</span>
-        <span class="req-chip"><b>Parent</b> plus <b>child</b> hierarchy</span>
+        <span class="req-chip"><b>Parent</b> and <b>child</b> hierarchy</span>
         <span class="req-chip"><b>PBR</b> roughness and metalness</span>
-        <span class="req-chip"><b>GLB</b> robot plus <b>14</b> clips</span>
-        <span class="req-chip"><b>Raycast</b> hover plus click</span>
+        <span class="req-chip"><b>GLB</b> robot with <b>14</b> clips</span>
+        <span class="req-chip"><b>Raycasting</b> for hover and selection</span>
         <span class="req-chip"><b>Environment</b> map</span>
         <span class="req-chip"><b>8</b> challenge labs</span>
       </div>
@@ -59,23 +55,20 @@
         <h2>The Stage</h2>
       </div>
       <p class="explain">
-        This is the full prototype from the module. A hierarchy demo group sits
-        on the left with a body plus a head plus a small child box that tumbles.
-        A lit green sphere in the middle carries live roughness and metalness.
-        An imported GLB robot on the right runs its animation through an
-        AnimationMixer with delta time while its whole hierarchy casts shadow.
-        Drag to orbit, scroll to zoom, right drag to pan. A plain click selects,
-        a drag never does.
+        The scene has a parent and child group on the left, an adjustable PBR
+        sphere in the middle, and an animated GLB robot on the right. Drag to
+        orbit the camera, scroll to zoom, and right-drag to pan. Click an object
+        to select it. Camera drags do not change the selection.
       </p>
 
       <div class="control-split">
       <div class="control-col control-side">
       <div class="panel-grid">
-        <div class="panel-cell"><span class="panel-label">Camera</span><select id="selCam" aria-label="Camera mode"><option value="persp" selected>Persp</option><option value="ortho">Ortho</option></select></div>
+        <div class="panel-cell"><span class="panel-label">Camera</span><select id="selCam" aria-label="Camera mode"><option value="persp" selected>Perspective</option><option value="ortho">Orthographic</option></select></div>
         <div class="panel-cell"><span class="panel-label">Clip</span><select id="selClip" aria-label="Animation clip"><option value="">loading</option></select></div>
-        <div class="panel-cell"><span class="panel-label">Environment</span><button class="tool-btn" id="btnEnv">Env. On</button></div>
-        <div class="panel-cell"><span class="panel-label">Raycast</span><button class="tool-btn" id="btnRay">Recursive. On</button></div>
-        <div class="panel-cell"><span class="panel-label">Shadow</span><button class="tool-btn" id="btnShadow">Shadow. On</button></div>
+        <div class="panel-cell"><span class="panel-label">Environment</span><button class="tool-btn" id="btnEnv">Environment on</button></div>
+        <div class="panel-cell"><span class="panel-label">Raycast</span><button class="tool-btn" id="btnRay">Recursive raycasting on</button></div>
+        <div class="panel-cell"><span class="panel-label">Shadow</span><button class="tool-btn" id="btnShadow">Shadows on</button></div>
         <div class="panel-cell"><span class="panel-label">Loop</span><button class="tool-btn" id="btnPause">Pause</button></div>
         <div class="panel-cell"><span class="panel-label">Log</span><button class="tool-btn" id="btnLog">Transforms</button></div>
         <div class="panel-cell"><span class="panel-label">Camera reset</span><button class="tool-btn" id="btnReset">Reset</button></div>
@@ -109,7 +102,7 @@
         <div class="tele"><span>Loading</span><b id="loadingInfo">ready</b></div>
       </div>
 
-      <p class="canvas-hint">Focus the canvas then press P to swap the camera and E to flip the environment and Space to pause. Click selects and sets the Persistent scale. Dragging past 5 pixels keeps selection untouched. The Log button prints the child local position against its world position into the Console.</p>
+      <p class="canvas-hint">Focus the canvas and press P to switch cameras, E to toggle environment lighting, or Space to pause. Click an object to select it. Drag more than five pixels to orbit without changing the selection. Click Transforms to log the child's local and world positions.</p>
 
       <div class="stage-panels">
         <div class="side-block">
@@ -119,19 +112,19 @@
         <div class="side-block">
           <h3 class="side-title">How it works</h3>
           <ul class="ticks">
-            <li>Local position lives on the child while world position composes every parent matrix above it.</li>
-            <li>One raycaster feeds both hover and click yet each keeps its own state variable.</li>
-            <li>Hover scale 1.06 is temporary and selected scale 1.12 persists until the next click.</li>
-            <li>scene.background stays a flat navy while scene.environment lights the PBR materials.</li>
+            <li>Local position belongs to the child. World position includes its parent transforms.</li>
+            <li>The same raycaster handles hover and selection, with separate state for each.</li>
+            <li>Hover temporarily scales an object to 1.06. A selected object stays at 1.12 until another is selected.</li>
+            <li><code>scene.background</code> stays navy while <code>scene.environment</code> lights the PBR materials.</li>
           </ul>
         </div>
         <div class="side-block">
           <h3 class="side-title">Try this</h3>
           <ul class="ticks">
-            <li>Turn Group rot Y and watch the child world row move while the child local row stays put.</li>
-            <li>Push Metalness to 1 then flip Env off to see a metal surface go dark.</li>
-            <li>Flip Recursive off and try to select the robot. Its child meshes fall out of reach.</li>
-            <li>Click the robot and switch Clip while it walks. The mixer crossfades without a reload.</li>
+            <li>Rotate the group and compare the child's local position with its world position.</li>
+            <li>Set metalness to 1, then turn off environment lighting to see how reflections change.</li>
+            <li>Turn off recursive raycasting and try to select the robot's child meshes.</li>
+            <li>Switch animation clips while the robot walks. The mixer blends between them.</li>
           </ul>
         </div>
       </div>
@@ -147,9 +140,9 @@
             <h2>Clip switchboard</h2>
           </div>
           <p class="explain">
-            One AnimationMixer drives many AnimationActions. Idle plus Walking
-            plus Running swap with a short crossfade so the old action fades out
-            while the new one fades in.
+            Use the buttons or keys 1, 2, and 3 to switch between Idle, Walking,
+            and Running. The mixer crossfades between clips instead of switching
+            poses abruptly.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Clip buttons">
@@ -164,7 +157,7 @@
               <div class="gl-hud" id="hudA">loading</div>
             </div>
           </div>
-          <p class="canvas-hint">Focus then press 1 or 2 or 3. Keys and buttons drive the same crossfade.</p>
+          <p class="canvas-hint">Focus the canvas and press 1, 2, or 3. The buttons use the same crossfade.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataA"></div>
@@ -173,7 +166,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>clipAction builds one action per clip and the mixer blends them.</li>
-              <li>fadeOut plus fadeIn overlap so the pose never snaps.</li>
+              <li>The current clip fades out as the next one fades in.</li>
             </ul>
           </div>
         </article>
@@ -184,9 +177,8 @@
             <h2>Click plays animation</h2>
           </div>
           <p class="explain">
-            Click the robot and it waves. The click selects through a raycast,
-            then a one shot gesture clip plays and hands control back to the idle
-            loop when it finishes.
+            Click the robot or use the button to play its wave animation. When the
+            gesture ends, the robot returns to its idle animation.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Gesture trigger">
@@ -199,7 +191,7 @@
               <div class="gl-hud" id="hudB">loading</div>
             </div>
           </div>
-          <p class="canvas-hint">Click the robot or press the button. Either path fires the same gesture.</p>
+          <p class="canvas-hint">Click the robot or press Wave to start the animation.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataB"></div>
@@ -207,8 +199,8 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>LoopOnce plus clampWhenFinished holds the last pose until idle returns.</li>
-              <li>The finished event is the hand back cue, not a timer.</li>
+              <li>The wave plays once and holds its final pose until idle resumes.</li>
+              <li>The animation finish event returns control to the idle clip.</li>
             </ul>
           </div>
         </article>
@@ -219,9 +211,8 @@
             <h2>Information panel</h2>
           </div>
           <p class="explain">
-            Click the cube or the sphere or the robot and read its live data.
-            Name plus position plus rotation plus scale plus material type all
-            come back through the same selectable root lookup the stage uses.
+            Select the cube, sphere, or robot to see its name, position, rotation,
+            scale, and material type.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -249,10 +240,9 @@
             <h2>Hierarchical solar system</h2>
           </div>
           <p class="explain">
-            Sun holds an orbit group that holds Earth that holds a moon orbit
-            group that holds the Moon. No world position is written by hand.
-            Every seat falls out of the hierarchy and one world readout per
-            frame proves it.
+            The Sun contains Earth's orbit group, and Earth contains the Moon's
+            orbit group. The hierarchy determines their world positions, which
+            are shown in the live readout.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -260,7 +250,7 @@
               <div class="gl-hud" id="hudD">orbit</div>
             </div>
           </div>
-          <p class="canvas-hint">Earth turns its orbit while the Moon turns a faster one inside it. One angle feeds each level.</p>
+          <p class="canvas-hint">Earth and the Moon follow separate orbit groups. The Moon completes its orbit more quickly.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataD"></div>
@@ -280,9 +270,9 @@
             <h2>PBR material gallery</h2>
           </div>
           <p class="explain">
-            Nine spheres in one grid. Rows hold roughness 0.1 plus 0.5 plus 0.9
-            against metalness 0 plus 0.5 plus 1 on the columns. The group turns
-            slowly so reflections sweep across every surface.
+            Nine spheres compare three roughness values with three metalness
+            values. The group rotates slowly so reflections move across each
+            material.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -290,7 +280,7 @@
               <div class="gl-hud" id="hudE">rows R 0.9 0.5 0.1</div>
             </div>
           </div>
-          <p class="canvas-hint">Top row is roughest down to 0.1 at the bottom. Left column is metalness 0 moving right to 1.</p>
+          <p class="canvas-hint">Roughness decreases from the top row to the bottom. Metalness increases from left to right.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataE"></div>
@@ -310,9 +300,8 @@
             <h2>Hover emissive</h2>
           </div>
           <p class="explain">
-            Hover a sphere and its material lights up through the emissive
-            channel. Each sphere owns its own material so no shared asset is
-            touched destructively.
+            Hover over a sphere to brighten its emissive color. Each sphere has
+            its own material, so changing one does not affect the others.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -320,7 +309,7 @@
               <div class="gl-hud" id="hudF">hover</div>
             </div>
           </div>
-          <p class="canvas-hint">Move the pointer across the three spheres. The last touched material returns to its base color when the pointer leaves.</p>
+          <p class="canvas-hint">Move the pointer across the spheres. Each one returns to its original color when the pointer leaves.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataF"></div>
@@ -340,9 +329,8 @@
             <h2>Selection rotation</h2>
           </div>
           <p class="explain">
-            Click any shape and it starts a slow spin timed by delta. Click
-            another and the old spin stops where it stood while the new one
-            takes over.
+            Click a shape to make it spin. Selecting another shape stops the first
+            and starts the new one.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -350,7 +338,7 @@
               <div class="gl-hud" id="hudG">pick one</div>
             </div>
           </div>
-          <p class="canvas-hint">Click the cube or the sphere or the ring. Click empty space to stop every spin.</p>
+          <p class="canvas-hint">Select the cube, sphere, or ring to spin it. Click empty space to stop.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataG"></div>
@@ -359,7 +347,7 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>Selection holds one reference and the loop spins only that object.</li>
-              <li>Delta keeps the spin speed honest across displays.</li>
+              <li>Delta time keeps rotation speed consistent across displays.</li>
             </ul>
           </div>
         </article>
@@ -370,13 +358,12 @@
             <h2>Environment toggle</h2>
           </div>
           <p class="explain">
-            A polished metal sphere next to a matte one. Flip the environment
-            and compare. The metal surface loses its reflection while the matte
-            surface barely moves.
+            Compare a polished metal sphere with a matte sphere. Turn off the
+            environment to see how much the metal depends on its reflections.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Environment toggle">
-              <button class="tool-btn" id="btnHEnv">Env. On</button>
+              <button class="tool-btn" id="btnHEnv">Environment on</button>
             </div>
           </div>
           <div class="canvas-frame">
@@ -385,7 +372,7 @@
               <div class="gl-hud" id="hudH">Environment ON</div>
             </div>
           </div>
-          <p class="canvas-hint">Focus then press E. The button mirrors the same flag.</p>
+          <p class="canvas-hint">Focus the canvas and press E, or use the button to toggle environment lighting.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataH"></div>
@@ -405,7 +392,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="footer-copy">Practicum 7 by Arda Nareswara - Computer Graphics - Practicum projects</p>
+      <p class="footer-copy">© 2026 Arda Nareswara · Computer Graphics · Practicum projects</p>
     </div>
   </footer>
 

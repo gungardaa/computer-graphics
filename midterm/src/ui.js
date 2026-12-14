@@ -167,14 +167,14 @@ export function createUI({ camera, canvas }) {
     if (panel) panel.classList.toggle("lost", !won);
     dom.endTitle.textContent = won ? "STATION SECURED" : "STATION LOST";
     dom.endSub.textContent = won
-      ? "All hostile orbits cleared. The station holds."
-      : "Hull health points depleted. The debris field claims another station.";
+      ? "All five waves are clear. The station is safe."
+      : "The station's hull is gone. The mission has ended.";
     const accuracy = stats.shots > 0 ? Math.round((stats.hits / stats.shots) * 100) : 0;
     dom.endStats.innerHTML = `
       <div class="end-stat"><span>Score</span><strong>${stats.score}</strong></div>
       <div class="end-stat"><span>Waves survived</span><strong>${stats.wave}</strong></div>
       <div class="end-stat"><span>Accuracy</span><strong>${accuracy}%</strong></div>
-      <div class="end-stat"><span>Health Points left</span><strong>${stats.health}%</strong></div>`;
+      <div class="end-stat"><span>Hull remaining</span><strong>${stats.health}%</strong></div>`;
     dom.end.classList.add("visible");
     announce(won ? "Victory. Station secured." : "Defeat. Station lost.");
   }

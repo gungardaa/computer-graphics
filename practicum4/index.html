@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <title>Practicum 4 · Camera Playground · Computer Graphics</title>
+  <title>Practicum 4 | Camera Playground | Computer Graphics</title>
   <meta name="description" content="Practicum 4. An interactive WebGL2 playground for 3D camera, view matrix, perspective and orthographic projection, FOV, near and far planes, and depth test.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,20 +32,19 @@
       <span class="eyebrow">Practicum 4</span>
       <h1>Camera Playground</h1>
       <p class="lead">
-        Practicum 3 moved flat shapes with a 3 by 3 matrix. This one adds the rest
-        of the journey. A cube lives in local space, a model matrix spins it, a view
-        matrix places the camera, and a projection matrix flattens everything for the
-        screen. Every canvas below runs that full chain live.
+        This practicum extends the 2D matrix work into 3D. A model matrix rotates
+        the cube, a view matrix positions the camera, and a projection matrix maps
+        the scene onto the screen.
       </p>
       <div class="req-strip">
         <span class="req-chip"><b>WebGL2</b> context</span>
         <span class="req-chip"><b>36</b> vertex cube</span>
-        <span class="req-chip">model plus view plus projection</span>
-        <span class="req-chip">perspective plus ortho</span>
-        <span class="req-chip">FOV plus near and far</span>
-        <span class="req-chip">depth on and off</span>
-        <span class="req-chip">keyboard camera</span>
-        <span class="req-chip">auto spin</span>
+        <span class="req-chip">model, view, and projection matrices</span>
+        <span class="req-chip">perspective and orthographic projection</span>
+        <span class="req-chip">field of view and clipping planes</span>
+        <span class="req-chip">depth testing</span>
+        <span class="req-chip">keyboard camera controls</span>
+        <span class="req-chip">automatic rotation</span>
       </div>
     </section>
 
@@ -56,9 +55,9 @@
         <h2>The Stage</h2>
       </div>
       <p class="explain">
-        This is the main bench. One cube spins on its own while you fly the camera
-        around it. The cube never leaves the origin. Only the view and projection
-        change as you move, and the HUD reports every value back each frame.
+        The cube rotates at the origin while you move the camera around it. The
+        controls let you change the view and projection, and the HUD shows the
+        current camera settings.
       </p>
 
       <div class="dock">
@@ -92,7 +91,7 @@
         <div class="tele"><span>Depth</span><b id="teleDepth">--</b></div>
       </div>
 
-      <p class="canvas-hint">Arrow keys slide the camera sideways and up and down. W moves it closer and S pulls it back. Bracket keys shrink and widen the view. Digits 1 2 and 3 jump to fixed FOV values. P flips projection and D flips depth and N steps the clip preset and O toggles orbit and T steps the target and PageUp and PageDown change height and R resets and Space pauses.</p>
+      <p class="canvas-hint">Use the arrow keys to move the camera and W or S to change its distance. Page Up and Page Down adjust its height. The bracket keys change the field of view, and 1, 2, and 3 select presets. Press P to switch projection, D to toggle depth testing, N to change the clipping preset, O to toggle orbit, T to change the target, R to reset, or Space to pause.</p>
 
       <div class="stage-panels">
         <div class="side-block">
@@ -102,17 +101,17 @@
         <div class="side-block">
           <h3 class="side-title">How it works</h3>
           <ul class="ticks">
-            <li>Model spins the cube while view and projection stay separate uniforms.</li>
+            <li>The model matrix rotates the cube. View and projection use separate matrices.</li>
             <li>Held keys move the camera every frame with delta time.</li>
-            <li>Single press keys flip one setting each and never repeat.</li>
+            <li>Each shortcut changes one setting at a time.</li>
           </ul>
         </div>
         <div class="side-block">
           <h3 class="side-title">Try this</h3>
           <ul class="ticks">
-            <li>Press D and watch the back faces punch through the front.</li>
-            <li>Press P and compare how depth feels in each projection.</li>
-            <li>Press M to log the live matrices to the console.</li>
+            <li>Press D to see how the scene changes without depth testing.</li>
+            <li>Press P to compare perspective and orthographic projection.</li>
+            <li>Press M to print the current matrices in the console.</li>
           </ul>
         </div>
       </div>
@@ -128,8 +127,8 @@
             <h2>Camera presets</h2>
           </div>
           <p class="explain">
-            Same cube and same target, three camera seats. The cube never moves in
-            the world. Only the view matrix changes, and the picture follows it.
+            The cube stays at the origin while the camera moves between three
+            positions. Watch how each position changes the view.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Camera presets">
@@ -144,7 +143,7 @@
               <div class="gl-hud" id="hudCam">camera</div>
             </div>
           </div>
-          <p class="canvas-hint">Seats are (0,0,4) then (2,0,4) then (0,2,4). The target stays at the origin.</p>
+          <p class="canvas-hint">The camera positions are (0,0,4), (2,0,4), and (0,2,4). Each one looks at the origin.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataCam"></div>
@@ -162,11 +161,11 @@
         <article class="lab-card" id="lab-target">
           <div class="challenge-header">
             <span class="ch-num">LAB B</span>
-            <h2>Target plus up</h2>
+            <h2>Target and up vector</h2>
           </div>
           <p class="explain">
-            The camera stays parked while its gaze wanders. Shifting the target
-            steers the view direction, and tilting the up vector rolls the picture.
+            The camera stays in place while the target changes its view direction.
+            Changing the up vector tilts the image.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Target presets">
@@ -184,7 +183,7 @@
               <div class="gl-hud" id="hudTarget">target</div>
             </div>
           </div>
-          <p class="canvas-hint">Targets are origin then (1,0,0) then (minus 1,0,0). The up toggle rolls the frame sideways.</p>
+          <p class="canvas-hint">Choose the origin, (1,0,0), or (-1,0,0) as the target. The up-vector button tilts the view sideways.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataTarget"></div>
@@ -194,7 +193,7 @@
             <ul class="ticks">
               <li>Forward equals target minus position, normalized.</li>
               <li>Right comes from crossing forward with up.</li>
-              <li>Position plus target alone leave roll undecided until up joins.</li>
+              <li>Position and target set the view direction. The up vector sets the roll.</li>
             </ul>
           </div>
         </article>
@@ -205,8 +204,8 @@
             <h2>Split projection</h2>
           </div>
           <p class="explain">
-            Two views of the same moment. The left half uses perspective and the
-            right half uses orthographic, with one shared model and camera state.
+            Both halves show the same cube from the same camera position. The left
+            uses perspective projection and the right uses orthographic projection.
           </p>
           <div class="canvas-frame">
             <div class="gl-wrap">
@@ -214,7 +213,7 @@
               <div class="gl-hud" id="hudSplit">split</div>
             </div>
           </div>
-          <p class="canvas-hint">Just watch. Both halves spin together and only the projection differs.</p>
+          <p class="canvas-hint">The cubes rotate together. Compare how each projection changes their appearance.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataSplit"></div>
@@ -222,9 +221,9 @@
           <div class="side-block">
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
-              <li>Perspective shrinks far geometry and feels natural.</li>
-              <li>Orthographic keeps sizes stable and feels technical.</li>
-              <li>Same matrices in, two projections out.</li>
+              <li>Perspective makes distant objects appear smaller.</li>
+              <li>Orthographic projection keeps object sizes consistent with distance.</li>
+              <li>Both views share the same model and camera matrices.</li>
             </ul>
           </div>
         </article>
@@ -235,9 +234,8 @@
             <h2>Depth trio</h2>
           </div>
           <p class="explain">
-            Three cubes at three depths share one screen. With depth on, the near
-            cube correctly hides the far ones. With depth off, draw order decides
-            and the picture lies.
+            Three cubes sit at different depths. Depth testing lets nearer surfaces
+            cover farther ones. Turn it off to see how draw order affects the image.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="Depth actions">
@@ -251,7 +249,7 @@
               <div class="gl-hud" id="hudDepth">depth</div>
             </div>
           </div>
-          <p class="canvas-hint">Cubes sit at z zero and minus 1.5 and plus 1.5. The clip button steps the same near and far presets as the stage.</p>
+          <p class="canvas-hint">The cubes sit at z = 0, -1.5, and 1.5. The clipping button cycles through the same near and far presets as the main stage.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataDepth"></div>
@@ -260,8 +258,8 @@
             <h3 class="side-title">How it works</h3>
             <ul class="ticks">
               <li>Depth buffer keeps the closest fragment per pixel.</li>
-              <li>Without it the last drawn triangle wins, near or far.</li>
-              <li>Tight clips slice cubes while loose clips waste precision.</li>
+              <li>Without it, the last drawn surface can appear on top, even when it is farther away.</li>
+              <li>A clipping range that is too tight cuts into the cubes. A range that is too wide reduces depth precision.</li>
             </ul>
           </div>
         </article>
@@ -269,12 +267,12 @@
         <article class="lab-card" id="lab-fov">
           <div class="challenge-header">
             <span class="ch-num">LAB E</span>
-            <h2>FOV plus aspect</h2>
+            <h2>Field of view and aspect ratio</h2>
           </div>
           <p class="explain">
-            The lens bench. Narrow FOV zooms in and wide FOV stretches the edges.
-            The aspect toggle swaps the canvas shape to prove the projection must
-            follow the real viewport.
+            A narrow field of view zooms in. A wide one bends objects near the edges.
+            Change the canvas aspect ratio to see why the projection must match the
+            viewport.
           </p>
           <div class="dock">
             <div class="tool-group" aria-label="FOV presets">
@@ -292,7 +290,7 @@
               <div class="gl-hud" id="hudFov">fov</div>
             </div>
           </div>
-          <p class="canvas-hint">FOV steps through 35 then 60 then 90 degrees. Aspect swaps square and wide canvas shapes.</p>
+          <p class="canvas-hint">Choose a field of view of 35, 60, or 90 degrees. The aspect button switches between square and wide views.</p>
           <div class="side-block">
             <h3 class="side-title">Live data</h3>
             <div class="data-lines" id="dataFov"></div>
@@ -302,7 +300,7 @@
             <ul class="ticks">
               <li>Small FOV narrows the view and reads as zoom.</li>
               <li>Large FOV widens the view and bends the edges.</li>
-              <li>Wrong aspect stretches the cube like a bad projector.</li>
+              <li>An incorrect aspect ratio stretches the cube.</li>
             </ul>
           </div>
         </article>

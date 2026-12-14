@@ -176,20 +176,20 @@ const stage = (() => {
   tgl("btnNormal", () => S.normalSph, (v) => {
     S.normalSph = v;
     sphere.material = v ? normalMat : phongMat;
-    $("btnNormal").textContent = v ? "Sphere. Normal" : "Sphere. Phong";
+    $("btnNormal").textContent = v ? "Normal sphere" : "Phong sphere";
   });
   tgl("btnLight", () => S.lights, (v) => {
     S.lights = v;
     amb.visible = dir.visible = v;
-    $("btnLight").textContent = v ? "Lights. On" : "Lights. Off";
+    $("btnLight").textContent = v ? "Lights on" : "Lights off";
   });
   tgl("btnDelta", () => S.useDelta, (v) => {
     S.useDelta = v;
-    $("btnDelta").textContent = v ? "Delta. On" : "Delta. Off";
+    $("btnDelta").textContent = v ? "Delta time on" : "Delta time off";
   });
   tgl("btnProj", () => S.projFix, (v) => {
     S.projFix = v;
-    $("btnProj").textContent = v ? "Aspect. On" : "Aspect. Off";
+    $("btnProj").textContent = v ? "Aspect ratio on" : "Aspect ratio off";
   });
   tgl("btnPause", () => !S.paused, (v) => {
     S.paused = !v;
@@ -197,16 +197,16 @@ const stage = (() => {
   });
   tgl("btnShRen", () => renderer.shadowMap.enabled, (v) => {
     renderer.shadowMap.enabled = v;
-    $("btnShRen").textContent = v ? "Shadow. On" : "Shadow. Off";
+    $("btnShRen").textContent = v ? "Shadows on" : "Shadows off";
     scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
   });
   tgl("btnShCast", () => cube.castShadow, (v) => {
     cube.castShadow = sphere.castShadow = v;
-    $("btnShCast").textContent = v ? "Casters. On" : "Casters. Off";
+    $("btnShCast").textContent = v ? "Object shadows on" : "Object shadows off";
   });
   tgl("btnShRecv", () => ground.receiveShadow, (v) => {
     ground.receiveShadow = v;
-    $("btnShRecv").textContent = v ? "Ground. On" : "Ground. Off";
+    $("btnShRecv").textContent = v ? "Ground shadow on" : "Ground shadow off";
   });
 
   canvas.addEventListener("keydown", (e) => {
@@ -401,7 +401,7 @@ miniLab("glD", (scene) => {
   let on = true, ang = 0;
   onBtn("btnOrbit", () => {
     on = !on;
-    $("btnOrbit").textContent = on ? "Orbit. On" : "Orbit. Off";
+    $("btnOrbit").textContent = on ? "Orbit on" : "Orbit off";
     $("btnOrbit").classList.toggle("active", on);
   });
   return {
@@ -493,8 +493,8 @@ miniLab("glG", (scene, camera, renderer, canvas) => {
   scene.add(cube);
   let run = !CALM;
   const sync = () => {
-    $("btnG").textContent = run ? "Running" : "Held";
-    $("hudG").textContent = run ? "run" : "held";
+    $("btnG").textContent = run ? "Pause animation" : "Resume animation";
+    $("hudG").textContent = run ? "running" : "paused";
   };
   onBtn("btnG", () => { run = !run; sync(); });
   canvas.addEventListener("keydown", (e) => {

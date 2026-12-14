@@ -147,7 +147,7 @@ export function createGame({ meteors, defense, sceneApi, ui, audio }) {
       ui.setLowHealth(state.health <= STATION.maxHealth * 0.3);
       ui.banner(
         `WAVE ${state.wave + 1} CLEARED`,
-        `${state.perfect ? "Flawless orbit +40 bonus, " : ""}hull restored`,
+        `${state.perfect ? "Undamaged wave. Extra score. " : ""}Hull restored`,
         2.4
       );
       audio.play("waveStart");

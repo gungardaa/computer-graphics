@@ -46,7 +46,7 @@ function onSelect(id, fn) {
 function loadRobot(onReady, onProgress) {
   new GLTFLoader().load(MODEL_URL, onReady, onProgress, (e) => {
     console.error("GLTF loading error", e);
-    $("loadingInfo").textContent = "load failed";
+    $("loadingInfo").textContent = "Could not load model";
   });
 }
 
@@ -230,7 +230,7 @@ const stage = (() => {
   let activeClip = "";
   const actions = {};
   const LOOPING = new Set(["Idle", "Walking", "Running", "Dance"]);
-  $("loadingInfo").textContent = "loading model...";
+      $("loadingInfo").textContent = "Loading model...";
 
   loadRobot(
     (gltf) => {
@@ -272,7 +272,7 @@ const stage = (() => {
         sel.append(option);
       }
       fadeTo(clips[0] ? clips[0].name : "");
-      $("loadingInfo").textContent = "model loaded";
+      $("loadingInfo").textContent = "Model loaded";
     },
     (progress) => {
       if (progress.total > 0) {
@@ -417,11 +417,11 @@ const stage = (() => {
   onBtn("btnEnv", () => {
     S.envOn = !S.envOn;
     scene.environment = S.envOn ? envTexture : null;
-    $("btnEnv").textContent = S.envOn ? "Env. On" : "Env. Off";
+    $("btnEnv").textContent = S.envOn ? "Environment on" : "Environment off";
   });
   onBtn("btnRay", () => {
     S.recursive = !S.recursive;
-    $("btnRay").textContent = S.recursive ? "Recursive. On" : "Recursive. Off";
+    $("btnRay").textContent = S.recursive ? "Recursive raycasting on" : "Recursive raycasting off";
   });
   onBtn("btnShadow", () => {
     S.shadow = !S.shadow;
@@ -429,7 +429,7 @@ const stage = (() => {
     scene.traverse((o) => {
       if (o.material) o.material.needsUpdate = true;
     });
-    $("btnShadow").textContent = S.shadow ? "Shadow. On" : "Shadow. Off";
+    $("btnShadow").textContent = S.shadow ? "Shadows on" : "Shadows off";
   });
   onBtn("btnPause", () => {
     S.paused = !S.paused;
@@ -930,7 +930,7 @@ miniLab("glH", [0, 1.8, 5.2], [0, 0.9, 0], (scene, camera, renderer, canvas) => 
   let on = true;
   function sync() {
     scene.environment = on ? envTexture : null;
-    $("btnHEnv").textContent = on ? "Env. On" : "Env. Off";
+    $("btnHEnv").textContent = on ? "Environment on" : "Environment off";
     $("hudH").textContent = on ? "Environment ON" : "Environment OFF";
   }
   onBtn("btnHEnv", () => {
