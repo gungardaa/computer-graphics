@@ -5,3 +5,42 @@ dist/
 deploy/
 helper/
 *.hdr
+*.blend[0-9]
+
+# Unity generated files in Final Project
+/Final Project/[Ll]ibrary/
+/Final Project/[Tt]emp/
+/Final Project/[Oo]bj/
+/Final Project/[Bb]uild/
+/Final Project/[Bb]uilds/
+/Final Project/[Ll]ogs/
+/Final Project/[Uu]ser[Ss]ettings/
+/Final Project/[Mm]emoryCaptures/
+/Final Project/[Rr]ecordings/
+/Final Project/RestorePoints/
+/Final Project/PinehavenCabin_BackUpThisFolder_ButDontShipItWithYourGame/
+
+/Final Project/.vs/
+/Final Project/.idea/
+/Final Project/*.csproj
+/Final Project/*.sln
+/Final Project/*.slnx
+/Final Project/*.user
+/Final Project/*.pidb
+/Final Project/*.booproj
+/Final Project/*.svclog
+/Final Project/*.suo
+/Final Project/*.unityproj
+/Final Project/*.userprefs
+/Final Project/*.tmp_proj
+/Final Project/*.pdb
+/Final Project/*.mdb
+/Final Project/*.opendb
+/Final Project/*.VC.db
+/Final Project/*.psess
+/Final Project/*.vsp
+/Final Project/*.vspx
+/Final Project/*.sap
+/Final Project/ProfilerCaptures/*.data
+/Final Project/ProfilerCaptures/*.bc7
+/Final Project/ProfilerCaptures/*.highlights
