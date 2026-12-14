@@ -1,42 +1,37 @@
-# Practicum 3 — Transformation Playground
+# Practicum 3 | Transformation Playground
 
-**Author:** Anak Agung Putu Arda Nareswara<br>
-**NRP:** 5025241074<br>
-**Class:** B
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B
 
-Web: https://ardanareswara-computer-graphics.vercel.app
+Website  https://ardanareswara-computer-graphics.vercel.app
 
-This is my third assignment for Computer Graphics. Where Practicum 2 moved
-shapes by adding offsets by hand, this one moves them the proper way, with a
-3x3 transformation matrix sent to the GPU as a uniform. Every object on screen
-reuses one triangle stored in local space. Position, angle, and scale live in
-plain JavaScript state, one matrix is composed per object per frame, and the
-vertex shader applies it in a single multiply.
+This practicum uses 3×3 matrices to transform 2D shapes. Each object reuses a
+triangle stored in local space. JavaScript keeps its position, angle, and
+scale, composes a matrix each frame, and sends it to the vertex shader.
 
 Open `index.html` directly in any modern browser and everything runs. There is
 no build step and no server required. `matrix3.js` and `main.js` are classic
 scripts on purpose, so `file://` works exactly like Practicums 1 and 2.
 
-## The one idea that explains the whole page
+## How the matrix changes the scene
 
-Geometry describes a shape. A matrix places it in the world:
+The triangle vertices stay fixed in local space. A model matrix places each
+copy in the scene.
 
 ```
 local vertex → GPU buffer → model matrix → vertex shader → world position → pixels
 ```
 
-The triangle points never change. Only the matrix changes, and changing the
-matrix is the only thing needed to change the picture. Held keys edit position
-and angle and scale, one composed matrix per object is uploaded with
-`uniformMatrix3fv`, and the next frame shows the result. That single rule
-drives the stage and all three labs.
+Held keys update position, angle, or scale. The page composes a matrix for each
+object and sends it to WebGL with `uniformMatrix3fv`.
 
 ## How the code is organised
 
 - `matrix3.js` defines a global `Mat3` with `identity`, `translation`,
   `rotation`, `scaling`, and `multiply`. Column-vector convention,
   column-major storage, matching `uniformMatrix3fv` with transpose false.
-- `main.js` holds shared WebGL helpers plus four self-contained canvas blocks:
+- `main.js` holds shared WebGL helpers plus four self-contained canvas blocks.
   the main stage, the order lab, the door lab, and the family lab.
 - `makeGL()` builds one WebGL2 context per canvas with one program, one VAO,
   and one VBO. Each canvas owns its context, so no canvas can disturb another.
@@ -50,7 +45,7 @@ drives the stage and all three labs.
   pattern as Practicum 2, so GLSL reads as GLSL.
 
 The vertex shader turns each 2D point into a homogeneous coordinate and applies
-the model matrix:
+the model matrix.
 
 ```glsl
 vec3 p = u_matrix * vec3(a_position, 1.0);
@@ -66,34 +61,34 @@ The stage canvas is 800 by 500. The cyan triangle is fully interactive and the
 orange triangle runs an automatic loop of rotation plus breathing scale. Both
 draw from the same triangle buffer.
 
-Keyboard input follows two patterns. Continuous motion is state-based: `keydown`
-and `keyup` maintain a held-key map that `update(dt)` reads every frame with
-delta time, clamped to 0.05 seconds. Discrete actions are event-based: R resets,
-T flips the transform order, 1/2/3 jump to presets, M logs the live matrix with
-`console.table`, and Space pauses. Clicking the canvas converts the cursor from
+Keyboard input follows two patterns. Continuous motion is state-based.
+`keydown` and `keyup` maintain a held-key map that `update(dt)` reads each
+frame with delta time, clamped to 0.05 seconds. Discrete actions use event
+handlers. R resets, T flips the transform order, 1/2/3 select presets, M logs
+the live matrix with `console.table`, and Space pauses. Clicking the canvas converts the cursor from
 pixels to NDC and writes the cyan triangle position directly.
 
 The telemetry strip under the canvas reports position, rotation, scale, and the
 active order every frame. Lab D mirrors the live 3x3 matrix behind the cyan
 triangle as three columns.
 
-## Lab A: order changes everything
+## Lab A | Transform order
 
-Two triangles share identical numbers: offset 0.45 on x, the same animated
-angle, and scale (1.3, 0.7). The left one uses translate times rotate times
+Two triangles share the same values. Both have an x offset of 0.45 and the same animated
+angle, with a scale of (1.3, 0.7). The left one uses translate times rotate times
 scale and spins where it stands. The right one uses rotate times translate, so
 its offset gets rotated around the origin and it travels in a circle instead.
 The live panel shows both pivot positions to prove the numbers match while the
 pictures differ.
 
-## Lab B: door hinge
+## Lab B | Door hinge
 
 A rectangle swings around its left edge instead of its center. The composed
 matrix is base position times hinge offset times rotation times inverse hinge
 offset. The bright dot is the hinge transformed by the same matrix, so it sits
 exactly on the pivot. The panel also draws the hinge edge as a bright line.
 
-## Lab C: family plus orbit
+## Lab C | Parent, child, and orbit
 
 Two hierarchy ideas share one view. A small mint triangle is parented to the
 cyan one through `childWorld = parentWorld times childLocal`, so it follows the
@@ -101,27 +96,26 @@ parent everywhere while spinning on its own. An orange orbiter circles the
 middle through rotate times shift times spin composition. The sun at the center
 only breathes and never translates.
 
-## Lab D: matrix readout
+## Lab D | Matrix readout
 
 Lab D is a debugging aid, not a canvas. It mirrors the live 3x3 matrix behind
 the cyan stage triangle as three columns, updating every frame. Pressing M logs
-the same matrix to the console twice: once as the flat 9-element list from the
-modul, once as three labeled rows that read as a real matrix. Comparing the
+the same matrix to the console twice, as a flat 9-element list from the module
+and as three labeled rows. Comparing the
 readout before and after T shows exactly how the order flip rewrites the
 numbers.
 
 ## Challenges
 
-The modul asks for at least two challenges. All six are done, each named
-exactly as in the modul.
+The module asks for at least two challenges. This project includes six.
 
-### Challenge A: Reset Transform
+### Challenge A | Reset transform
 
-Keyboard R and the Reset button on the stage restore the home pose: position
-(-0.35, 0.0), rotation 0, scale (1, 1). Implemented as `reset()` in the stage
-block of `main.js`.
+Keyboard R and the Reset button on the stage restore the home pose, with
+position (-0.35, 0.0), rotation 0, and scale (1, 1). The stage block in
+`main.js` implements this with `reset()`.
 
-### Challenge B: Transform Preset
+### Challenge B | Transform preset
 
 Keyboard 1, 2, 3 and the three preset buttons on the stage jump to fixed
 poses. Preset 1 is (-0.40, 0.20) with no turn and unit scale. Preset 2 is the
@@ -129,7 +123,7 @@ origin with 45 degrees and uniform scale (1.5, 1.5). Preset 3 is (0.30, -0.20)
 with 90 degrees and non-uniform scale (1.8, 0.6). Implemented as `preset()` in
 the stage block of `main.js`.
 
-### Challenge C: Toggle Transform Order
+### Challenge C | Toggle transform order
 
 Keyboard T and the Flip order button on the stage switch the cyan triangle
 between translate times rotate times scale and rotate times translate times
@@ -137,21 +131,21 @@ scale. The active order shows in the HUD, the telemetry strip, and the live
 data panel. Lab A serves as the permanent visual comparison of both orders side
 by side.
 
-### Challenge D: Mouse Translation
+### Challenge D | Mouse translation
 
 Clicking the stage canvas converts the cursor from pixels to NDC with
 `pixelToNdc()` and writes the result straight into the cyan triangle position,
 clamped to the stage bounds. Translation flows through the matrix like every
 other motion, never by editing vertices.
 
-### Challenge E: Parent and Child
+### Challenge E | Parent and child
 
 Lab C carries a small mint triangle parented to the cyan one through
 `childWorld = parentWorld times childLocal`. Moving the parent carries the
 child along while the child keeps its own fast local spin on top. The live
 panel reports the computed child world position every frame.
 
-### Challenge F: Simple Orbit
+### Challenge F | Simple orbit
 
 Lab C carries an orbiter circling the middle through rotate times shift times
 spin composition, with no physics involved. The live panel reports the computed
@@ -176,9 +170,9 @@ breathing sun.
 | Automatic animation | Orange stage object, orbiting lab object, swinging door, breathing sun |
 | Two different transform orders | T flip on the stage plus the side-by-side order lab |
 | HUD with position, rotation, scale | Overlay div plus telemetry strip plus live data panel |
-| Axes, origin, and pivot markers | P1 colors everywhere: 32px grid at 0.07 alpha, axes at 0.18 alpha, NDC rulers. Stage uses thick 3px center axes, labs use edge axes. `drawPivot()` on every object |
-| Shapes | P1 style: translucent fill at 0.5 alpha plus full-alpha `LINE_LOOP` outline in the same color |
-| All six challenges A to F | See the Challenges section: reset, presets, and order toggle on the stage, mouse move on the stage, parent/child and orbit in Lab C |
+| Axes, origin, and pivot markers | P1 colors throughout. The grid uses 32px spacing at 0.07 alpha, with axes at 0.18 alpha and NDC rulers. The stage uses thick 3px center axes, while the labs use edge axes. `drawPivot()` marks each object |
+| Shapes | P1 style with a translucent fill at 0.5 alpha and a full-alpha `LINE_LOOP` outline in the same color |
+| All six challenges A to F | The Challenges section covers reset, presets, and order toggle on the stage, mouse movement on the stage, and parent/child and orbit in Lab C |
 | Clean console | All element lookups guarded, shader errors throw with messages |
 
 ## Analysis Questions
@@ -289,20 +283,19 @@ Row-vector and column-vector math transpose order and storage. Mixing them silen
 
 ## Reflection
 
-Translation was the easiest part because adding an offset reads exactly like it
-looks. Rotation direction was the hardest to trust until the pivot dots made
-every turn visible. My first composition draft nested the multiplies in the
-wrong sequence and the stage triangle orbited when it should have spun, which
-is precisely the bug the order lab now demonstrates on purpose. The hinge made
-pivots click: who the parent is and where the origin sits decides the whole
-motion. Next I want to see how Three.js hides this same matrix behind friendly
+Translation was the easiest part because adding an offset behaves as expected.
+I found rotation direction harder to verify until the pivot dots showed each
+turn. My first composition draft nested the multiplies in the wrong sequence,
+so the stage triangle orbited instead of spinning. The order lab now shows
+that bug intentionally. The hinge clarified how the parent and origin control
+the motion. Next I want to see how Three.js hides this same matrix behind friendly
 `position` and `rotation` fields, and how Unity chains it through its Transform
 hierarchy.
 
 ## Running it
 
-Open `index.html` directly in any modern browser. If you prefer a local server,
-from this folder run:
+Open `index.html` directly in any modern browser. To use a local server, run
+these commands from this folder.
 
 ```
 python -m http.server 8000

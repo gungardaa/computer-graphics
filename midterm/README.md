@@ -1,4 +1,4 @@
-# UTS - Meteor Defense - Interactive 3D Mini Game
+# UTS | Meteor Defense | Interactive 3D Mini Game
 
 **Author** Anak Agung Putu Arda Nareswara <br>
 **NRP** 5025241074 <br>
@@ -6,15 +6,13 @@
 
 Web https://ardanareswara-computer-graphics.vercel.app
 
-This is my midterm exam project for Computer Graphics, the interactive web 3D
-project for Topik 10 Meteor Defense. An orbital station hovers above a
+This is my Computer Graphics midterm project for Topic 10. An orbital station hovers above a
 planet while five waves of meteors dive at it. The player aims a turret with
 the pointer, fires one of two hitscan weapons, watches the heat gauge, raises
 a recharging shield, and bends time with a focus field until the boss
-asteroid breaks apart or the hull gives way. The whole game runs in one
-Three.js scene with imported GLB assets, particle effects, procedural audio,
-and a health plus score HUD, so every building block from the module stands
-in one working piece.
+asteroid breaks apart or the hull gives way. The game runs in one Three.js
+scene with imported GLB assets, particle effects, procedural audio, and a
+health and score HUD.
 
 ![Main menu](screenshot-1.png)
 
@@ -205,8 +203,8 @@ Meteor rocks, habitat dome, geodesic dome, solar panel, comm dish and pod module
 
 ## Reflection
 
-Building a game on top of the scene graph idea from the practicums made
-transforms click. The turret needed yaw and pitch split across two groups,
+Building on the scene graph exercises helped me understand transforms in a
+working game. The turret needed yaw and pitch split across two groups,
 which is the same parent child logic from Practicum 3 and 7 applied to a
 real aiming problem, and the muzzle empty that hangs off both groups was
 the moment world matrices stopped being abstract. The meteor manager
@@ -217,20 +215,17 @@ clone scale to raw units until I cloned before fitting. The headless
 screenshot workflow also surfaced a Chrome quirk where performance.now
 freezes between frames under virtual time, so the game exposes two small
 query hooks that step the simulation deterministically for testing. I
-would call the heat system the best gameplay decision, because the
-overheat lock turned mindless clicking into a rhythm, and the boss split
-gave the focus ability a real purpose instead of a gimmick.
+The heat system worked well because the overheat lock encouraged a firing
+rhythm. The boss split also gave the focus ability a clear use during the
+final wave.
 
-## Understanding in brief
+## How the game systems work
 
-A hit scan hit is a raycast, not a projectile, so the shot resolves the
-same frame the button drops and the visible beam is pure feedback drawn
-from the muzzle to the hit point. Heat is a resource that cools over time
-with a harsher cooling rate while locked, which makes the overheat a
-punishment window rather than a reset. The shield is a fresnel shader
-sphere whose edge brightness depends on the view angle, so it reads as a
-bubble without textures. Time dilation is one multiplier on the game
-delta while ability cooldowns tick on the real delta, so the world slows
-but the cooldowns stay honest. Procedural audio is oscillators with
-frequency ramps and filtered noise bursts, which is why the project
-ships zero sound files.
+A shot uses raycasting and resolves as soon as the player releases the
+button. The beam from the muzzle to the hit point is a visual effect. Heat
+cools over time, and the cannon cools faster while locked after overheating.
+The shield is a Fresnel shader sphere whose edge brightness changes with
+the view angle. Focus scales game delta time, while ability cooldowns use
+real time, so the scene slows without pausing recharge. Procedural audio
+uses oscillators, frequency ramps, and filtered noise. The project contains
+no sound files.

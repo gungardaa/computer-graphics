@@ -1,25 +1,20 @@
-# Practicum 7 - Three.js Interactive 3D Application
+# Practicum 7 | Three.js Interactive 3D Application
 
-**Author**: Anak Agung Putu Arda Nareswara <br>
-**NRP**: 5025241074 <br>
-**Class**: B <br>
-**Group**: 10
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B<br>
+**Group**  10
 
-Web https://ardanareswara-computer-graphics.vercel.app
+Website  https://ardanareswara-computer-graphics.vercel.app
 
-This is my seventh assignment for Computer Graphics and the prototype for the
-UTS Interactive Web 3D Project. Meeting 6 built a static Mini 3D Scene while
-this page turns it into an interactive application. One hierarchy demo group
-shows parent and child transforms with live local against world readouts. One
-PBR sphere carries live roughness and metalness. One imported GLB robot brings
-real hierarchy plus skinning plus fourteen animation clips through an
-AnimationMixer. OrbitControls explores the scene with distance and angle
-limits while a Raycaster links the pointer to the objects, so hover and click
-each hold their own state. All twelve module experiments run inside the Main
-Stage and all eight challenges run as separate live labs below it.
+This practicum turns the Three.js scene from Practicum 6 into an interactive
+application and a prototype for the UTS project. It includes a parent-child
+hierarchy, a PBR material with live roughness and metalness controls, and an
+animated GLB robot with fourteen clips. OrbitControls and raycasting support
+camera movement, hover, and selection. The stage contains twelve experiments,
+followed by eight challenge labs.
 
-Run the lab from this folder with the commands below. A static host serves the
-built preview while dev serves the source directly.
+Start the development server from this folder.
 
 ```sh
 npm install
@@ -49,47 +44,41 @@ Scene
 
 ## Hierarchy parent child
 
-The hierarchy group holds a body plus a head plus a small child box. The head
-and the child are children of the body, not of the scene, so moving or
-rotating the group carries every descendant with it. The Group X slider moves
-the whole group, the Group rot Y slider turns it, and the Child X slider moves
-only the small box. The Live data panel prints the child local position next
-to its composed world position every frame, so the contrast stays visible
-while the parent turns. The Log button prints both vectors into the Console on
-demand.
+The hierarchy group contains a body, a head, and a small child box. The head
+and box are children of the body, so the parent's transform affects both. The
+Group X and Group rot Y sliders move and rotate the group. Child X moves only
+the small box. A live panel shows the child's local and world positions. The
+Log button prints both values to the console.
 
 ## GLB model
 
-The imported model is RobotExpressive.glb served from public models. It packs a
-skinned robot with a deep bone hierarchy, fourteen animation clips, and three
-materials. The loader treats it as a hierarchy, never as one mesh. A traverse
-pass turns on castShadow and receiveShadow for every mesh under it and counts
-74 nodes plus 14 meshes, and the whole root is registered as one selectable
-entity so any child mesh under the ray maps back to the labeled root.
+The page loads `RobotExpressive.glb` from `public/models`. It contains a
+skinned robot, a bone hierarchy, fourteen animation clips, and three
+materials. The loader keeps the model's hierarchy intact. A traversal enables
+shadow casting and receiving on its meshes and counts 74 nodes and 14 meshes.
+Raycast hits on child meshes select the robot's root object.
 
 ## Asset source
 
-RobotExpressive by Tomas Laulhe with modifications by Don McCurdy, CC0, taken
-from the three.js examples asset set at the r160 tag of the three.js
-repository. The environment is procedural through RoomEnvironment plus
-PMREMGenerator, so no environment image file is needed.
+RobotExpressive was created by Tomas Laulhe and modified by Don McCurdy. It is
+released under CC0 and comes from the three.js examples at tag r160. The
+environment uses RoomEnvironment and PMREMGenerator, so it needs no image file.
 
 ## Animation clips used
 
-The mixer builds one action per clip across Idle, Walking, Running, Dance,
-Death, Sitting, Standing, Jump, WalkJump, Yes, No, Wave, Punch, and ThumbsUp.
-Idle plus Walking plus Running plus Dance loop, the rest play once and clamp at
-the last pose. The stage Clip select crossfades between clips at 0.3 seconds
-without a reload. Lab A swaps Idle plus Walking plus Running with buttons or
-the 1 2 3 keys, and Lab B plays the Wave gesture once on click then hands
-control back to Idle through the finished event. Every clip advances through
-mixer.update with delta time clamped at 0.05.
+The mixer creates actions for Idle, Walking, Running, Dance, Death, Sitting,
+Standing, Jump, WalkJump, Yes, No, Wave, Punch, and ThumbsUp. Idle, Walking,
+Running, and Dance loop. The other clips play once and stop on their final
+pose. The stage selector crossfades between clips over 0.3 seconds. Lab A
+switches Idle, Walking, and Running with buttons or keys 1, 2, and 3. Lab B
+plays Wave once, then returns to Idle when the action finishes. `mixer.update`
+uses delta time capped at `0.05` seconds.
 
 ## PBR material
 
-MeshStandardMaterial drives the sphere, the hierarchy meshes, the ground, the
-gallery, and the env lab. Roughness and metalness both have a live slider in
-the stage plus preset values across the labs.
+MeshStandardMaterial is used on the sphere, hierarchy meshes, ground, gallery,
+and environment lab. The stage has live roughness and metalness sliders. The
+labs use preset values.
 
 - Roughness 0.25 in the stage sphere, 0.1 and 0.5 and 0.9 across the gallery
   rows, 0.15 on the polished env lab sphere, and 0.9 on the matte one
@@ -98,7 +87,7 @@ the stage plus preset values across the labs.
 
 ## Interaction
 
-- Drag orbits, scroll zooms, right drag pans through OrbitControls with
+- Drag orbits, scroll zooms, and right drag pans through OrbitControls with
   minDistance 3, maxDistance 25, minZoom 0.5, maxZoom 3, and a polar angle
   held above the horizon
 - A click raycasts the interactive list and selection persists until the next
@@ -108,97 +97,78 @@ the stage plus preset values across the labs.
 - The Recursive toggle shows why imported models need recursive intersection.
   With it off the robot child meshes fall out of reach while the primitives
   still select
-- P swaps the perspective and orthographic cameras while positions plus
-  target plus zoom carry across, and Reset restores the perspective camera
-  seat, target, and FOV
-- E and Space and the buttons mirror the environment, pause, and raycast flags
+- P switches between perspective and orthographic cameras. Position, target,
+  and zoom carry across. Reset restores the perspective camera and its settings.
+- E and Space toggle the environment and pause state. Buttons control the same
+  settings.
 
 ## Hover and click feedback
 
-Hover is temporary and click is persistent, so they live in two variables. A
-hovered object scales to 1.06 and returns to its base when the pointer leaves,
-yet a selected object holds 1.12 even under a later hover. The HUD chips name
-the hovered label, the selected label, the active clip, and the loading state
-at all times. Lab F adds an emissive glow on hover with one material per
-sphere so nothing shared is mutated destructively.
+Hover and selection use separate state. A hovered object scales to 1.06 and
+returns to its base size when the pointer leaves. A selected object stays at
+1.12, even during a later hover. The HUD shows the hovered and selected names,
+the active clip, and the model's loading state. Lab F adds an emissive glow
+using a separate material for each sphere.
 
 ## Environment
 
-RoomEnvironment runs through PMREMGenerator into scene.environment while
-scene.background stays a flat navy color, which shows the difference directly.
-The Env button and the E key flip scene.environment on and off so a metal
-surface can be seen losing its reflections. Lab H does the same with a
-polished sphere against a matte one. The metal look depends on the
-environment, not on the background.
+RoomEnvironment and PMREMGenerator provide `scene.environment`. The background
+remains a flat navy colour. The Env button and E key toggle the environment so
+the metal sphere's reflections are easy to compare. Lab H places a polished
+sphere beside a matte one.
 
 ## Challenges done
 
-All eight are live with one canvas each.
+Each challenge has its own canvas.
 
-- A. Clip switchboard with crossfade across Idle plus Walking plus Running
+- A. Switch between Idle, Walking, and Running with crossfades
 - B. Click plays the Wave gesture once then returns to Idle
-- C. Information panel with name plus position plus rotation plus scale plus
-  material type per selected root
-- D. Hierarchical solar system with Sun plus Earth orbit plus Earth plus Moon
-  orbit plus Moon and live world readouts
+- C. Show the selected object's name, position, rotation, scale, and material
+- D. Build a hierarchical solar system with live world-position readouts
 - E. PBR gallery with nine spheres across roughness rows and metalness columns
 - F. Hover emissive with base colors stored in userData
 - G. Selection rotation that spins only the selected shape with delta timing
-- H. Environment toggle with E plus a HUD state line
+- H. Toggle the environment with E and show its state in the HUD
 
 ## Debugging notes
 
-- Model missing. Confirm public models model.glb exists and the Console has no
-  404 error
-- Model dark. Confirm the environment is on and the directional light is up
-- Animation still. Walk the chain from clips length to clipAction to play to
-  mixer.update delta
-- No shadow from the robot. Confirm the traverse pass set castShadow and the
-  renderer map flag is on
-- Robot selects as whole but child meshes do not hit. Confirm the recursive
-  raycast flag is on
-- Metal too dark. That is the honest look without environment light, flip the
-  Env button to see the difference
+- Model missing. Check that `public/models/RobotExpressive.glb` loads without a
+  404 error.
+- Model dark. Turn on the environment and directional light.
+- Animation stopped. Check the clip action and `mixer.update` call.
+- No robot shadow. Check mesh shadow flags and the renderer's shadow-map flag.
+- Robot selection misses. Enable recursive raycasting for child meshes.
+- Dark metal. Turn on the Env setting to restore its reflections.
 
-## Understanding in brief
+## How the Three.js features work
 
-The scene graph is one tree where every child inherits the transform of every
-ancestor, so a robot part moves with its arm and the arm moves with the body.
-Local position lives on the node while world position composes the chain, and
-getWorldPosition proves the difference each frame. GLB packs mesh plus
-material plus texture plus hierarchy plus animation into one binary and
-GLTFLoader rebuilds it asynchronously, which is why logic waits inside the
-callback. AnimationMixer plays clips toward object properties and only delta
-time moves the pose forward. Raycasting converts the pointer into NDC, builds
-a ray through the camera, and reports intersections, which links a 2D pointer
-to 3D objects. Hover and click need separate state since one is a passing
-glance and one is a decision. Environment light is what gives PBR surfaces
-their reflections while the background stays scenery.
+The scene graph stores parent and child objects. A child inherits its
+ancestors' transforms, so moving the robot's body also moves its arm and other
+parts. Local position belongs to the object. World position includes its
+ancestors. `getWorldPosition` shows the difference in the live readout. The
+GLB file contains meshes, materials, textures, hierarchy, and animation.
+`GLTFLoader` loads it asynchronously, and `AnimationMixer` advances its clips
+with delta time. Raycasting turns the pointer position into a ray through the
+camera and reports which objects it hits. Hover and selection use separate
+state. The environment supplies reflections for the PBR materials.
 
 ## Reflection
 
-Scene graph helped most since one group transform moved three meshes with zero
-extra code and the same idea later carried a whole robot. The local against
-world readout made matrix composition concrete for me for the first time.
-Roughness and metalness felt like two dials that shape light rather than
-paint, and flipping the environment off with metalness at 1 showed how much
-metal depends on its surroundings. Loading the GLB was the part that needed
-patience since everything about the model has to wait for the callback. The
-AnimationMixer turned fourteen clips into one action map that swaps with a
-crossfade. My main bug was selection firing after an orbit drag, which the
-5 pixel gesture flag fixed cleanly. The finished event from the mixer made the
-gesture hand back feel natural instead of timed by guess.
+The hierarchy demo helped me understand how a parent transform affects its
+children. The local and world position readouts made that relationship easier
+to see. I also learned how roughness, metalness, and environment lighting
+change a material's appearance. Loading the robot required waiting for the
+GLB callback before using its clips. One bug let an orbit drag select the
+robot. A five-pixel gesture threshold fixed it. The mixer finish event returns
+the Wave gesture to Idle without a timer.
 
 ## Where each requirement is met
 
-The stage covers every module experiment. Scene plus PerspectiveCamera plus
-antialiased renderer open the page with responsive resize. Ground plus ambient
-plus directional light plus the four link shadow chain light the set. One
-THREE.Group carries the parent child hierarchy with local transforms, and the
-world readout demonstrates composition live. MeshStandardMaterial appears with
-live roughness and metalness sliders. The GLB robot loads through GLTFLoader,
-gets traversed, casts shadow, and runs clips through the AnimationMixer with
-delta. The Raycaster with pointer NDC drives hover plus click plus selection
-state plus scale feedback plus HUD, with the recursive toggle proving why
-recursion matters. RoomEnvironment feeds scene.environment while the
-background stays separate. The Console stays clean in normal use.
+The stage covers the module experiments. It uses a PerspectiveCamera,
+antialiased renderer, ground, ambient and directional lights, and the full
+shadow setup. A `THREE.Group` demonstrates parent-child transforms and world
+positions. MeshStandardMaterial exposes roughness and metalness controls. The
+robot loads through `GLTFLoader` and plays clips with `AnimationMixer`. A
+Raycaster handles hover and selection, while the recursive toggle shows how
+raycasting reaches child meshes. RoomEnvironment supplies reflections while
+the background remains separate.

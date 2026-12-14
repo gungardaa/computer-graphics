@@ -1,35 +1,32 @@
-# Practicum 4 - Camera Playground
+# Practicum 4 | Camera Playground
 
-**Author:** Anak Agung Putu Arda Nareswara<br>
-**NRP:** 5025241074<br>
-**Class:** B
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B
 
-Web: https://ardanareswara-computer-graphics.vercel.app
+Website  https://ardanareswara-computer-graphics.vercel.app
 
-This is my fourth assignment for Computer Graphics. Where Practicum 3 placed
-flat shapes with a 3x3 model matrix, this one finishes the journey to the
-screen. A cube lives in local space, a 4x4 model matrix spins it, a view matrix
-places the camera, and a projection matrix flattens everything into clip space.
-The page covers the full 3D chain plus camera control, perspective and
-orthographic projection, FOV, near and far planes, and the depth test. It
-includes all six challenges and all nine mandatory experiments.
+This practicum extends the matrix work from Practicum 3 into 3D. A 4×4 model
+matrix transforms the cube, a view matrix positions the camera, and a
+projection matrix maps the scene to clip space. The demos cover camera control,
+perspective and orthographic projection, field of view, near and far planes,
+and depth testing. They include six challenges and nine required experiments.
 
 Open `index.html` directly in any modern browser and everything runs. There is
 no build step and no server required.
 
-## The one idea that explains the whole page
+## From local space to pixels
 
-Geometry describes a shape. Three matrices decide where it appears:
+The cube's vertices stay in local space. Model, view, and projection matrices
+move them through the rendering pipeline.
 
 ```
 local vertex → model → world → view → view space → projection → clip → divide → NDC → pixels
 ```
 
-The cube points never change. Only the matrices change, and changing a matrix
-is the only thing needed to change the picture. The frame loop rebuilds model
-from the spin angles, view from the camera state, and projection from the lens
-state, then uploads all three with `uniformMatrix4fv` before each draw. That
-single rule drives the stage and all five labs.
+The frame loop builds the model matrix from the spin angles, the view matrix
+from camera state, and the projection matrix from the lens settings. It sends
+all three to WebGL with `uniformMatrix4fv` before drawing.
 
 ## How the code is organised
 
@@ -55,7 +52,7 @@ single rule drives the stage and all five labs.
   draws first with `LINES` so cubes always paint over it, and it is never
   counted as an object.
 
-The vertex shader applies the full chain in one multiply:
+The vertex shader applies the full chain in one multiply.
 
 ```glsl
 gl_Position = u_projection * u_view * u_model * vec4(a_position, 1.0);
@@ -83,7 +80,7 @@ The HUD overlay plus the telemetry strip report camera, projection, FOV, and
 depth every frame, and the live panel adds target, clip values, orbit state,
 and the draw count of 36.
 
-## Lab A: camera presets
+## Lab A | Camera presets
 
 Three seats share one cube and one target. Seat A is (0, 0, 4), seat B is
 (2, 0, 4), and seat C is (0, 2, 4). The cube never moves in the world. Only
@@ -92,7 +89,7 @@ right reads as looking left from the new seat. Seat C looks down from above.
 The live panel states it plainly each time, with world marked as still and
 view marked as changed.
 
-## Lab B: target plus up
+## Lab B | Target and up direction
 
 The camera stays parked at (0, 1.5, 4) while its gaze wanders across (0, 0, 0)
 then (1, 0, 0) then (minus 1, 0, 0). Shifting the target steers the forward
@@ -101,7 +98,7 @@ straight up of (0, 1, 0) for a tilted (0.7, 1, 0) and rolls the whole frame
 sideways. That roll is the point. Position plus target aim the camera, but the
 up vector decides which way is up in the picture.
 
-## Lab C: split projection
+## Lab C | Projection comparison
 
 Two views of the same moment in one canvas. The left half draws with
 perspective and the right half with orthographic, using one shared model and
@@ -110,7 +107,7 @@ and feels natural, which is why games use it. Orthographic keeps sizes stable
 against depth and feels technical, which suits CAD and maps. The live panel
 names both halves so the comparison never needs guessing.
 
-## Lab D: depth trio
+## Lab D | Depth testing
 
 Three cubes sit at z 0 and minus 1.5 and plus 1.5 in front of a camera at
 z 4.5. With depth ON the near cube correctly hides the far ones no matter the
@@ -122,7 +119,7 @@ two surfaces share nearly equal depth and precision runs out, flickering as
 they take turns winning. The presets stay clear of extreme values on purpose,
 so the final app never invites it.
 
-## Lab E: FOV plus aspect
+## Lab E | Field of view and aspect ratio
 
 The lens bench. FOV steps through 35 then 60 then 90 degrees. Narrow reads as
 zoom with a calm frame, wide stretches the edges and bends the corners. The
@@ -137,41 +134,41 @@ the distortion source obvious when the numbers mismatch.
 The modul asks for at least two challenges. All six are done, each named
 exactly as in the modul.
 
-### Challenge A: Orbit Camera
+### Challenge A | Orbit camera
 
 Key O and the Orbit button circle the camera around the target. The radius and
 angle are captured from the current position when orbit starts, then the angle
 advances at 0.6 radians per second while height stays fixed. Implemented in
 `updateStage()` in `main.js`.
 
-### Challenge B: Camera Height Control
+### Challenge B | Camera height
 
 PageUp and PageDown raise and lower the camera at the same 2.0 units per
 second as the other axes. Height works with orbit off and combines with it
 when orbit starts from a raised seat. Implemented in `updateStage()` in
 `main.js`.
 
-### Challenge C: Target Control
+### Challenge C | Target control
 
 Key T and the Target button step the look target through origin then
 (1, 0, 0) then (minus 1, 0, 0). Position never moves, so only the view
 direction changes. Lab B is the permanent visual proof with its own target
 buttons. Implemented as `stage.cam.tgt` plus `stageTarget()` in `main.js`.
 
-### Challenge D: Projection Comparison Split Mode
+### Challenge D | Split projection comparison
 
 Lab C draws perspective on the left half and orthographic on the right half of
 one canvas with one shared model and camera state. Same matrices in, two
 projections out, compared in a single glance. Implemented in `drawLabSplit()`
 in `main.js`.
 
-### Challenge E: Multiple Cube Depth Test
+### Challenge E | Depth test with multiple cubes
 
 Lab D draws three cubes at z 0 and minus 1.5 and plus 1.5 through one shared
 view and projection. The Depth button flips the test live so visibility with
 ON versus OFF is one click apart. Implemented in `drawLabDepth()` in `main.js`.
 
-### Challenge F: FOV Preset
+### Challenge F | Field-of-view presets
 
 Keys 1 2 3 and the three FOV buttons jump to 35 then 60 then 90 degrees. The
 active value shows in the HUD, the telemetry strip, and the live panel, and
@@ -424,8 +421,8 @@ every canvas at once.
 
 ## Running it
 
-Open `index.html` directly in any modern browser. If you prefer a local server,
-from this folder run:
+Open `index.html` directly in any modern browser. To use a local server, run
+these commands from this folder.
 
 ```
 python -m http.server 8000

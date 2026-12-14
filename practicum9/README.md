@@ -1,30 +1,31 @@
-# Practicum 9 – Blender Fundamental 3D Modeling
+# Practicum 9 | Blender Fundamental 3D Modeling
 
-**Author**: Anak Agung Putu Arda Nareswara <br>
-**NRP**: 5025241074 <br>
-**Class**: B <br>
-**Group**: 10
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B<br>
+**Group**  10
 
 ## 1. Concept
-**Concept:** A simple modern table lamp made from basic primitives. The design uses a dark metallic base, a gold stem, and a matte white shade with a glowing bulb.
+The project is a modern table lamp built from basic primitives. It has a dark metallic base, a gold stem, a matte shade, and a glowing bulb.
 
 ## 2. Initial Primitives
-The model was built from these primitive objects:
+The lamp uses four separate primitive objects.
 | Object | Primitive | Purpose |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | Lamp base | Cylinder | Lamp base |
 | Lamp pole | Cylinder | Lamp pole |
 | Lampshade | Cylinder | Lampshade |
 | Light bulb | Icosphere | Light bulb |
 
 Each part was created as a separate object so it could be edited and assigned a material independently. 
+
 ## 3. Modeling Operations and Modifiers
 | Tool / Modifier | Where it was used | Purpose |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | Loop Cut (Ctrl + R) | Lamp base | Adds edge loops to control the shape of the base. |
 | Scale (S) | Base, lampshade, and pole | Adjusts the size and shape of each part. |
 | Extrude (E) | Lamp pole | Extends the pole upward. |
-| Inset (I) | Optional detail on the top face of the lamp base | Creates a smaller face and a border for a recessed detail. This operation is not shown in the supplied guide. |
+| Inset (I) | Optional detail on the top face of the lamp base | Creates a smaller face and a border for a recessed detail. The supplied guide does not show this operation. |
 | Delete Face (X) | Bottom of the lampshade | Opens the bottom of the shade. |
 | Bevel (Ctrl + B) | Edges of the lamp base | Softens sharp edges. |
 | Bevel Modifier | Lamp base | Adds smoother edges with adjustable settings. |
@@ -72,12 +73,12 @@ Each part was created as a separate object so it could be edited and assigned a 
 
 
 ### Step 5 – Add Modifiers
-**Bevel Modifier – Lamp Base**
-- Amount: 0.05 m
-- Segments: 10
+**Bevel modifier on the lamp base**
+- Amount of 0.05 m
+- 10 segments
 
-**Solidify Modifier – Lampshade**
-- Thickness: 0.05 m
+**Solidify modifier on the lampshade**
+- Thickness of 0.05 m
 
 The Bevel Modifier softens the base edges. The Solidify Modifier gives the lampshade visible thickness.
 
@@ -86,7 +87,7 @@ The Bevel Modifier softens the base edges. The Solidify Modifier gives the lamps
 
 
 ### Step 6 – Smooth the Objects
-Use Shade Auto Smooth on all objects to improve the surface appearance. 
+Use Shade Auto Smooth on all objects to soften their appearance.
 ![Shade Auto Smooth applied to all objects to soften the surfaces](screenshots/11_smooth-object.png)
 
 
@@ -94,11 +95,11 @@ Use Shade Auto Smooth on all objects to improve the surface appearance.
 ### Step 7 – Assign Materials
 Create and assign a separate material to each object.
 | Object | Base Color | Metallic | Roughness | Additional setting |
-| :--- | :--- | :--- | :--- | :--- |
-| Lamp base (Cylinder) | Dark Grey #2B2B2B | 0.8 | 0.3 | — |
-| Lamp pole (Cylinder.001) | Gold #D4AF37 | 1.0 | 0.2 | — |
-| Lampshade (Cylinder.002) | Beige #F5F5DC | 0.0 | 0.7 | — |
-| Bulb (Icosphere) | White | — | — | Emission Color: #FFDCA8; Emission Strength: 5.0 |
+| --- | --- | --- | --- | --- |
+| Lamp base (Cylinder) | Dark Grey #2B2B2B | 0.8 | 0.3 | None |
+| Lamp pole (Cylinder.001) | Gold #D4AF37 | 1.0 | 0.2 | None |
+| Lampshade (Cylinder.002) | Beige #F5F5DC | 0.0 | 0.7 | None |
+| Bulb (Icosphere) | White | N/A | N/A | Emission color #FFDCA8, strength 5.0 |
 
 The base and pole use metallic materials. The lampshade uses a matte material, while the bulb uses warm emission to create a glowing appearance. 
 
@@ -116,10 +117,10 @@ The base and pole use metallic materials. The lampshade uses a matte material, w
 
 
 ## 5. Problems Encountered and Solutions
-During the modeling process, several issues were encountered. One common problem was that a newly added primitive would sometimes become part of the object currently being edited. To solve this, it was necessary to always return to Object Mode before adding a new primitive. This ensures that each part of the lamp, such as the base, pole, and shade, remains a separate object rather than merging into a single mesh
+I sometimes added a primitive while still in Edit Mode, which merged it into the selected mesh. Switching back to Object Mode before adding a primitive kept the base, pole, shade, and bulb as separate objects.
 
 ## 6. Final Result
-The final asset is a table lamp consisting of a dark grey base, a gold pole, a beige open lampshade, and a warm glowing bulb. Loop Cut and Scale were used to shape the base and shade. Extrude was used to extend the pole, while Bevel and Solidify improved the finish and thickness of the model.
+The finished lamp has a dark grey base, a gold pole, an open beige shade, and a warm glowing bulb. Loop Cut and Scale shaped the base and shade. Extrude extended the pole, while Bevel and Solidify refined the edges and added thickness.
 
 ## 7. Reflection
-This practicum helped me understand how to build an asset from basic primitives and edit each part separately. I learned how Loop Cut, Scale, Extrude, and Bevel affect mesh geometry. I also learned how Bevel and Solidify Modifiers can be adjusted before they are applied. Finally, I practiced assigning materials and adjusting their properties to give each part a different appearance.
+This practicum gave me practice building an asset from primitives and editing its parts separately. I used Loop Cut, Scale, Extrude, and Bevel to shape the mesh, then adjusted the Bevel and Solidify modifiers. Assigning a material to each part let me give the base, pole, shade, and bulb distinct finishes.

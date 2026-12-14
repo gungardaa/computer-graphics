@@ -1,26 +1,24 @@
 # Practicum 5 - Textured and Lit Cube Playground
 
-**Author:** Anak Agung Putu Arda Nareswara <br>
-**NRP:** 5025241074 <br>
-**Class:** B
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B
 
-This is my fifth assignment for Computer Graphics. Practicum 4 answered where
-an object is. This one answers how its surface looks. A cube carries position
-plus normal plus UV per vertex. The vertex shader transforms position and
-normal and passes UV through. The fragment shader samples a texture and adds
-ambient plus diffuse plus specular light. The page covers normals, flat and
-smooth shading, the normal matrix, three part lighting, texture sampling,
-filtering, wrapping, and interactive light control. It includes all ten
-mandatory experiments and five challenges, each challenge on its own
-live canvas.
+This practicum adds surface detail and lighting to the camera work from
+Practicum 4. Each cube vertex has a position, normal, and UV coordinate. The
+vertex shader transforms the position and normal, then passes the UV to the
+fragment shader. That shader samples the texture and combines it with ambient,
+diffuse, and specular light. The page covers flat and smooth shading, the
+normal matrix, texture filtering and wrapping, and interactive light controls.
+It includes ten required experiments and five challenges.
 
 Open `index.html` directly in any modern browser for the checker texture. The
 photo texture needs a local server, see how to run below.
 
-## The one idea that explains the whole page
+## Geometry, texture, and light
 
-Position tells where a surface is. Normal tells which way it faces. UV tells
-which texel it reads. Light plus texture then decide the final color:
+Position locates a surface. Its normal gives the facing direction, and its UV
+coordinates select a texel. The shader combines that sample with the lighting.
 
 ```
 local vertex plus normal plus UV
@@ -33,10 +31,9 @@ local vertex plus normal plus UV
               pixels
 ```
 
-The cube data never changes. Only the light, the camera, and the sampling
-settings change. The frame loop rebuilds the model matrix from the spin
-angles, the normal matrix from the model, and uploads every uniform before
-each draw. That single rule drives the stage and all five labs.
+The cube data stays fixed while the camera, lighting, and sampling settings
+change. Each frame, the loop builds the model and normal matrices, updates the
+uniforms, and draws the scene.
 
 ## How the code is organised
 
@@ -63,7 +60,7 @@ each draw. That single rule drives the stage and all five labs.
   live context on arrival. Until then each canvas falls back to the
   checker.
 
-The vertex shader moves all three streams into place:
+The vertex shader moves all three streams into place.
 
 ```glsl
 v_worldPosition = worldPosition.xyz;
@@ -73,7 +70,7 @@ gl_Position = u_projection * u_view * worldPosition;
 ```
 
 The fragment shader normalizes the interpolated normal, samples the texture
-for the base color, and adds the three light terms:
+for the base color, then adds the three light terms.
 
 ```glsl
 vec3 N = normalize(v_normal);
@@ -102,7 +99,7 @@ flips scale, B flips the normal matrix path, Y flips orbit, 1 and 2 and 3
 flip light parts, 0 flips lighting, X flips normalize, R resets, and Space
 pauses.
 
-Nine drag sliders mirror the same nine values both ways: ambient,
+Nine drag sliders stay in sync with nine values, including ambient,
 shininess, UV scale, light X and Y and Z, and camera X and Y and Z.
 Dragging a slider writes the shared state, and every frame the state
 writes back to the sliders, so keys and drags never disagree. Four
@@ -335,7 +332,7 @@ neighbors, smooth at the cost of crispness.
 
 ### What does wrapping do?
 
-It decides what happens past the zero to one box: tile the pattern,
+It decides what happens past the zero to one box. The pattern can tile,
 stretch the border, or mirror every other tile.
 
 ### What is the difference between REPEAT and CLAMP_TO_EDGE?
@@ -365,7 +362,7 @@ light.
 
 Shading reads normals, not positions. New normals mean new dot products per
 fragment, so the same triangles light differently. That is the whole
-demonstration: style lives in the normal buffer.
+demonstration. The style comes from the normal buffer.
 
 ### B, dot(N,L) equals 1
 
@@ -430,8 +427,8 @@ ramps. The Lab E far view calms further under mipmap modes.
 ### E8, wrapping at UV scale 3
 
 G cycles tiling, then a stretched border smear, then mirrored tiles. Below
-scale 1 the same key seems to do nothing, which is the lesson: no crossed
-border means no visible wrapping.
+scale 1 the same key seems to do nothing. Without crossing the border,
+wrapping has no visible effect.
 
 ### E9, correct versus naive normal matrix
 
@@ -459,7 +456,7 @@ telemetry update each frame. No console errors appear in normal use.
 ## Running it
 
 Checker mode runs from a double click on `index.html`. The photo needs a
-local server from the practicum folder so the image path resolves:
+local server from the practicum folder so the image path resolves.
 
 ```
 python -m http.server 8000

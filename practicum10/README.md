@@ -1,20 +1,20 @@
-# Practicum 10 – UV Mapping and PBR Texturing
+# Practicum 10 | UV Mapping and PBR Texturing
 
-**Author**: Anak Agung Putu Arda Nareswara <br>
-**NRP**: 5025241074 <br>
-**Class**: B <br>
-**Group**: 10
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B<br>
+**Group**  10
 
 ## 1. Concept
 
-**Concept:** Extending the modern table lamp created in Practicum 9 by applying UV mapping and PBR texturing. The original model consists of four separate objects: a dark metalness base, a gold pole, a beige lampshade, and a glowing bulb. In this practicum, the geometry was prepared for UV mapping, manually unwrapped, tested using a checker texture, and assigned PBR materials to improve its surface appearance.
+This practicum continues the table lamp project from Practicum 9. I prepared its four objects for UV mapping, unwrapped them, checked the UVs with a checker texture, and applied PBR materials. The lamp has a dark metallic base, a gold pole, a beige shade, and a glowing bulb.
 
 ## 2. Asset Preparation
 
 Before starting the UV mapping process, the geometry and object transforms were checked.
 
 | Object | Description |
-|:---|:---|
+|---|---|
 | Lamp_Base | Cylindrical base with a shaped profile |
 | Lamp_Pole | Thin cylindrical pole |
 | Lamp_Shade | Open-bottom lampshade with Solidify modifier |
@@ -34,7 +34,6 @@ The Scale values were checked to ensure that each object had consistent transfor
 
 ![Object preparation, scale checking, and normals recalculation](screenshots/1_object-preparation.png)
 
-
 ## 3. UV Mapping
 
 ### Mark Seams and Unwrap
@@ -42,7 +41,7 @@ The Scale values were checked to ensure that each object had consistent transfor
 UV seams were marked manually to control how each object was unfolded into 2D UV islands. The seam strategy was based on the shape and structure of each object.
 
 | Object | Seam Strategy | Unwrap Method |
-|:---|:---|:---|
+|---|---|---|
 | Lamp Base | Vertical seam at the rear and horizontal seams around the top and bottom | Angle Based |
 | Lamp Pole | Vertical seam along the side and seams around the end faces | Angle Based |
 | Lamp Shade | Vertical seam at the rear and a seam around the top face | Angle Based |
@@ -55,7 +54,7 @@ For the base, pole, and lampshade, Angle Based Unwrap was used to create UV isla
 Each UV island represents a section of the 3D mesh unfolded into a 2D surface. The islands were separated according to the geometry of each lamp component.
 
 | Object | Main UV Islands | Purpose |
-|:---|:---|:---|
+|---|---|---|
 | Lamp Base | Side surface and top/bottom faces | Separates the cylindrical side from its end surfaces. |
 | Lamp Pole | Cylindrical side surface and end faces | Unwraps the long cylindrical surface and its caps. |
 | Lamp Shade | Curved outer surface, top face, and inner surfaces | Separates the main shade surface from its additional surfaces. |
@@ -74,7 +73,7 @@ This separation helps organize the UV layout and allows textures to be applied a
 
 ### Checker Texture Test
 
-A checker texture was used to inspect UV stretching and distortion. The following node connections were used:
+A checker texture helped me inspect UV stretching and distortion. I connected the nodes this way.
 
 - Texture Coordinate – UV → Checker Texture – Vector
 - Checker Texture – Color → Principled BSDF – Base Color
@@ -96,7 +95,7 @@ The checker test showed no significant stretching or distortion across the main 
 
 After checking the UV unwrap results, the UV islands were adjusted to achieve more consistent texel density.
 
-The following operations were performed:
+I used these steps to pack the UV islands.
 
 1. Select all UV islands in the UV Editor.
 2. Use **Average Islands Scale** to normalize the relative scale of the islands.
@@ -113,10 +112,10 @@ UV packing was performed separately for each object because the lamp parts use s
 
 ### Create and Assign PBR Materials
 
-PBR materials were configured using the Principled BSDF shader. The texture maps were connected to their corresponding inputs to create realistic surface appearances. The following texture maps were used:
+I configured the PBR materials with the Principled BSDF shader and connected each texture map to its matching input.
 
 | Texture Map | Color Space | Node Connection |
-|:---|:---|:---|
+|---|---|---|
 | Base Color | sRGB | Image Texture → Principled BSDF Base Color |
 | Roughness | Non-Color | Image Texture → Color Ramp → Principled BSDF Roughness |
 | Metalness | Non-Color | Image Texture → Color Ramp → Principled BSDF Metalness |
@@ -131,7 +130,7 @@ The Normal Map texture was connected through a Normal Map node before being conn
 The PBR texture maps were obtained from ambientCG, which provides downloadable materials for 3D projects.
 
 | Object | Texture | Source |
-|:---|:---|:---|
+|---|---|---|
 | Lamp Base | Marble002 | https://ambientcg.com/view?id=Marble002 |
 | Lamp Pole | Metal048A | https://ambientcg.com/view?id=Metal048A |
 | Lamp Shade | Fabric019 | https://ambientcg.com/view?id=Fabric019 |
@@ -139,7 +138,7 @@ The PBR texture maps were obtained from ambientCG, which provides downloadable m
 ### Material Configuration
 
 | Object | Material Appearance | PBR Configuration |
-|:---|:---|:---|
+|---|---|---|
 | Lamp Base | Dark metallic surface | Base Color, Roughness, Metalness, Normal |
 | Lamp Pole | Gold/brass metallic surface | Base Color, Roughness, Metalness, Normal |
 | Lamp Shade | Beige fabric-like surface | Base Color, Roughness, Normal, Opacity, Displacement |
@@ -156,7 +155,7 @@ For the lampshade, a fabric-like appearance was selected to match the original b
 
 ### Lighting and Final Material Check
 
-The bulb uses an Emission material to create a warm glowing appearance. The following checks were performed:
+The bulb uses an Emission material for its warm glow. I checked the following before saving.
 
 1. Inspect the materials in Material Preview mode.
 2. Switch to Rendered Viewport to inspect the final appearance.
@@ -172,7 +171,7 @@ The bulb uses an Emission material to create a warm glowing appearance. The foll
 An HDRI environment map from Poly Haven was used to provide environment lighting for the table lamp scene.
 
 | Information | Details |
-|:---|:---|
+|---|---|
 | Environment | Lythwood Room |
 | Source | https://polyhaven.com/a/lythwood_room |
 | License | CC0 |
@@ -195,16 +194,16 @@ During the practicum, one issue was encountered when testing the Checker Texture
 For the additional PBR exploration, a Gothic Statue model was downloaded from Poly Haven in Blender (`.blend`) format.
 
 | Information | Details |
-|:---|:---|
+|---|---|
 | Model Name | Gothic Statue |
 | Source | Poly Haven |
 | File Format | Blender (.blend) |
 | License | CC0 |
 | Texture Maps | Base Color, Roughness, Normal (OpenGL) |
 
-**Model Source:** https://polyhaven.com/a/gothic_statue
+**Model source**  https://polyhaven.com/a/gothic_statue
 
-**License Information:** https://polyhaven.com/license
+**License information**  https://polyhaven.com/license
 
 The model is released under the CC0 license, which allows it to be used, modified, and redistributed without requiring attribution.
 
@@ -213,7 +212,7 @@ The model is released under the CC0 license, which allows it to be used, modifie
 Three texture maps were used to configure the statue's material.
 
 | Texture Map | Color Space | Principled BSDF Connection |
-|:---|:---|:---|
+|---|---|---|
 | Base Color (Diffuse) | sRGB | Base Color |
 | Roughness | Non-Color | Roughness |
 | Normal (OpenGL) | Non-Color | Normal Map node → Normal |
@@ -223,7 +222,7 @@ The Base Color map provides the statue's surface color and visual details. The R
 
 ### Importing and Applying PBR Materials
 
-The downloaded Blender file was opened in Blender to inspect the Gothic Statue model and its material setup. The texture maps were connected to the Principled BSDF shader using the following node configuration:
+I opened the downloaded Blender file and inspected the Gothic Statue and its material. The texture maps connect to the Principled BSDF as follows.
 
 - Base Color Image Texture → Principled BSDF Base Color.
 - Roughness Image Texture → Principled BSDF Roughness.
@@ -237,7 +236,7 @@ The Base Color texture was set to sRGB, while Roughness and Normal textures were
 An HDRI environment map from Poly Haven was used to provide environment lighting for the Gothic Statue scene.
 
 | Information | Details |
-|:---|:---|
+|---|---|
 | Environment | Museum of Ethnography |
 | Source | https://polyhaven.com/a/museum_of_ethnography |
 | License | CC0 |
@@ -261,17 +260,17 @@ This exploration demonstrated how PBR texture maps can improve the visual appear
 
 Two challenges were completed during this practicum.
 
-### Challenge 1: Multi-material Surface
+### Challenge 1 | Multi-material Surface
 
 The table lamp consists of multiple components with different material properties. Separate PBR materials were assigned to the lamp base, pole, and lampshade, while the bulb used an emission material. Each material was configured according to the surface characteristics of its corresponding object.
 
-### Challenge 2: UV Optimization
+### Challenge 2 | UV Optimization
 
 UV optimization was performed by using Average Islands Scale and Pack Islands. These operations helped maintain more consistent relative texel density and organize the UV islands efficiently within the 0–1 UV space. The final layout was also inspected to ensure sufficient spacing and avoid accidental overlap.
 
 ## 8. Final Result
 
-This practicum consisted of two main tasks: applying UV mapping and PBR materials to the table lamp created in Practicum 9, and exploring PBR texturing using an additional 3D model.
+The practicum had two parts. I applied UV mapping and PBR materials to the lamp from Practicum 9, then explored PBR texturing on a second 3D model.
 
 For the first task, the table lamp was prepared for UV mapping, unwrapped, and checked using a checker texture. The UV islands were adjusted using Average Islands Scale and Pack Islands. PBR texture maps were then connected to the Principled BSDF shader to improve the appearance of the lamp's base, pole, and lampshade. The bulb retained its warm emission material.
 
@@ -279,6 +278,6 @@ For the second task, a Gothic Statue model from Poly Haven was used to explore P
 
 ## 9. Reflection
 
-This practicum helped me understand how UV mapping connects 3D geometry to 2D textures. I learned how to mark seams, unwrap different mesh shapes, inspect UV distortion using a checker texture, and organize UV islands through Average Islands Scale and Pack Islands.
+This practicum helped me connect 3D geometry to 2D textures through UV mapping. I marked seams, unwrapped different shapes, checked for distortion with a checker texture, and organized UV islands using Average Islands Scale and Pack Islands.
 
-I also learned how different PBR maps affect material appearance and how to connect Base Color, Roughness, Metalness, and Normal maps to the Principled BSDF shader. Through the additional PBR exploration, I gained experience working with an existing 3D model and its texture maps. This helped me understand how PBR materials can improve surface details and make 3D assets look more realistic.
+I also connected Base Color, Roughness, Metalness, and Normal maps to the Principled BSDF shader. The statue exercise gave me practice applying texture maps to an existing model and seeing how they change its surface.

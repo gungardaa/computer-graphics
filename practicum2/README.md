@@ -1,44 +1,44 @@
-# Practicum 2 — WebGL Primitive Playground
+# Practicum 2 | WebGL Primitive Playground
 
-**Author:** Anak Agung Putu Arda Nareswara<br>
-**NRP:** 5025241074<br>
-**Class:** B
+**Author**  Anak Agung Putu Arda Nareswara<br>
+**NRP**  5025241074<br>
+**Class**  B
 
-Web: https://ardanareswara-computer-graphics.vercel.app
+Website  https://ardanareswara-computer-graphics.vercel.app
 
-This is my second assignment for Computer Graphics. Where the first practicum drew everything with the Canvas 2D API, this one talks directly to the GPU through WebGL2. Every shape on screen starts as numbers in JavaScript, gets uploaded to GPU memory, is connected to a shader program, and finally appears through a draw call. The page covers the full fundamental pipeline: context, buffers, shaders, attributes, uniforms, primitive assembly, animation, and mouse plus keyboard input. It includes all six challenges and the extra best-practice tasks.
+This practicum moves the drawing work from Canvas 2D to WebGL2. JavaScript sends vertex data to the GPU, shaders process it, and draw calls turn it into shapes. The page covers contexts, buffers, attributes, uniforms, primitive assembly, animation, and mouse and keyboard input. It includes six challenges and several extra tasks.
 
-Open `index.html` in a browser and everything runs. There is no build step and no server required.
+Open `index.html` in a browser to run it. No build step or server is needed.
 
-## The one idea that explains the whole page
+## How WebGL draws a frame
 
-Everything the page does comes down to a single chain. Data lives on the CPU side first and becomes an image on the GPU side last:
+Vertex data moves through the WebGL pipeline before it reaches the screen.
 
 ```
 data → buffer → attribute → vertex shader → primitive assembly → rasterization → fragment shaders → pixels
 ```
 
-The interactive parts follow the same chain, with input and a frame loop around it:
+Input updates uniforms or vertex data. The next draw call displays the change.
 
 ```
 user input → uniforms / vertex data → draw calls → display → repeat
 ```
 
-Each canvas runs its own `render()` function scheduled with `requestAnimationFrame()`, which asks the browser to repaint roughly 60 times a second. Because every frame re-uploads or re-sends only what changed and then re-issues its draw calls, changing a uniform or a buffer is the only thing needed to change the picture. Held keys update an offset, sliders update brightness and wave amounts, clicks append vertices, and the next frame shows the result. That one rule appears again and again in this project.
+Each canvas has a `render()` loop scheduled with `requestAnimationFrame()`. The loop reads the current uniforms and buffers before issuing draw calls. Held keys change the offset, sliders change brightness and wave amounts, and clicks add vertices.
 
 ## How the code is organised
 
-`main.js` is split into one self-contained block per canvas, each wrapped in an IIFE so no block leaks variables into another. A few shared helpers keep the blocks consistent:
+`main.js` has one self-contained IIFE for each canvas. Shared helpers set up WebGL and update the live readouts.
 
 - `initGL()` takes a canvas id and returns the context, the compiled program, one VAO, one buffer, and every attribute and uniform location. Each canvas owns its own context and program, so one canvas can never disturb another.
 - `setupInterleaved()` uploads one `Float32Array` and describes its layout once. Two floats of position, then three floats of colour, repeating every five floats.
-- `setUniforms()` sends one frame of parameters: time, offset, point size, wave amount, brightness, and global brightness.
+- `setUniforms()` sends each frame's values for time, offset, point size, wave amount, brightness, and global brightness.
 - `pixelToNdc()` turns a mouse event into Normalized Device Coordinates, accounting for CSS scaling, so clicks land exactly where the cursor is.
 - `row()` produces one key/value line for the live data panels.
 
-The shaders live in `index.html` inside `<script type="x-shader">` tags instead of long JavaScript strings, so GLSL reads as GLSL. JavaScript fetches the source with `getShaderSource()`, compiles each stage with `createShader()`, and links both stages with `createProgram()`. Keeping the languages visually separate made every shader mistake far easier to spot.
+Shader source is stored in `<script type="x-shader">` tags in `index.html`. JavaScript reads it with `getShaderSource()`, compiles both stages with `createShader()`, and links them with `createProgram()`.
 
-The palette is converted once to the 0 to 1 range WebGL expects:
+The palette is converted once to WebGL's 0-to-1 colour range.
 
 ```js
 var PALETTE_HEX = ["#4DF3FF", "#6BE4D2", "#76A8FF", "#70B2E6", "#D9E6F2"];
@@ -46,9 +46,9 @@ var PALETTE_HEX = ["#4DF3FF", "#6BE4D2", "#76A8FF", "#70B2E6", "#D9E6F2"];
 
 Reusing the palette keeps both practicums visibly part of one site, and every canvas draws from it.
 
-## Coordinates: why the GPU uses its own space
+## WebGL coordinates
 
-Canvas 2D grows x to the right and y downward in pixels. WebGL instead works in Normalized Device Coordinates, where both axes run from -1 to 1 and y points up. The GPU needs one standard space so the same vertex data renders identically on any canvas size, which is why the conversion happens at the boundary:
+Canvas 2D uses pixel coordinates with y increasing downward. WebGL uses Normalized Device Coordinates (NDC), where both axes range from -1 to 1 and y increases upward. The page converts pointer positions to NDC before drawing.
 
 ```js
 return { x: (x / r.width) * 2 - 1, y: 1 - (y / r.height) * 2 };
@@ -62,7 +62,7 @@ The GPU cannot read a plain JavaScript array, so vertex data is packed into a `F
 
 `bindBuffer()` selects which GPU buffer later commands refer to, and `bufferData()` copies the array into it. Static geometry uses `STATIC_DRAW` because it is uploaded once, while user-drawn shapes use `DYNAMIC_DRAW` because they are re-uploaded whenever a drag finishes.
 
-Position and colour share one buffer in interleaved order: x, y, r, g, b, x, y, r, g, b, and so on. One vertex therefore spans five floats, which is expressed as a stride, with the colour starting two floats in:
+Position and colour share one interleaved buffer. Each vertex stores x, y, r, g, and b in that order, so its stride is five floats and the colour starts two floats in.
 
 ```js
 var stride = 5 * Float32Array.BYTES_PER_ELEMENT;
@@ -72,9 +72,9 @@ gl.vertexAttribPointer(st.a_color, 3, gl.FLOAT, false, stride, 2 * Float32Array.
 
 The position attribute reads two components, the colour attribute reads three, and both step forward by the same stride. Getting that stride or offset wrong makes colours appear as positions, which is immediately visible as garbage on screen. Each canvas stores this whole description in its VAO, so drawing later is just binding the VAO and issuing draw calls.
 
-## Shaders: two small programs with two different jobs
+## Vertex and fragment shaders
 
-The vertex shader runs once per vertex. It positions the point, adds a small sine wave and the keyboard offset, sets the point size, and forwards the colour:
+The vertex shader runs once per vertex. It positions the point, adds a small sine wave and the keyboard offset, sets the point size, and forwards the colour.
 
 ```glsl
 in vec2 a_position;
@@ -86,7 +86,7 @@ uniform float u_waveAmount;
 out vec3 v_color;
 ```
 
-The fragment shader runs once per pixel. It multiplies the incoming colour by the per-draw brightness and the global slider value:
+The fragment shader runs once per pixel. It multiplies the incoming colour by the per-draw brightness and the global slider value.
 
 ```glsl
 in vec3 v_color;
@@ -103,7 +103,7 @@ The names follow one convention everywhere. `a_` for per-vertex attributes, `u_`
 
 The core canvas is 800 × 500. Its static geometry is 33 interleaved vertices covering every primitive family. Three bottom triangles, three points, two separate lines, one line strip, one closed loop, one triangle strip, and one triangle fan. Points sit at y 0.32 so their larger sizes clear the strip and fan below them.
 
-Draw mode, not data, decides what appears. The same buffer is drawn more than fifteen times per frame with different uniforms. The three bottom triangles use brightness 0.45, 1.0, and 1.45, which changes only intensity, never hue. The three points use sizes 10, 24, and 40. Point size has no effect on triangles or lines; it is only read when the assembled primitive is a point.
+Draw mode, not data, decides what appears. The same buffer is drawn more than fifteen times per frame with different uniforms. The three bottom triangles use brightness 0.45, 1.0, and 1.45, which changes only intensity, never hue. The three points use sizes 10, 24, and 40. Point size is read only for points, so it has no effect on triangles or lines.
 
 Every filled shape is drawn twice. A dimmer `TRIANGLES` fill plus a brighter `LINE_LOOP` outline over the same vertices. The strip and fan get the same treatment, so the whole canvas reads as soft fills with crisp edges.
 
@@ -113,38 +113,38 @@ Three tool buttons select exactly one draw tool, Triangles by default. Six swatc
 
 ### Movement, wave, and the keyboard
 
-Three of the bottom triangles drift on their own with independent velocities and bounce inside a small range, which demonstrates per-object motion without any matrix. Each draw simply adds that object's offset to the shared keyboard offset. The wave slider feeds `u_waveAmount` into `sin(u_time + x * 8.0)`, so strips, loops, and the fan ripple. The animation lives in the vertex shader because that is where positions exist; the fragment shader only ever sees colours.
+Three of the bottom triangles drift with independent velocities and bounce inside a small range. This demonstrates per-object motion without a matrix. Each draw adds that object's offset to the shared keyboard offset. The wave slider feeds `u_waveAmount` into `sin(u_time + x * 8.0)`, so strips, loops, and the fan ripple. The vertex shader animates positions. The fragment shader only sees colours.
 
-The keyboard uses the state-based pattern. `keydown` and `keyup` maintain a map of held keys, and each frame the map is read to move the shared offset, clamped to a small range so the composition never falls apart:
+The keyboard uses a state-based pattern. `keydown` and `keyup` maintain a map of held keys. Each frame, the map moves the shared offset, which is clamped so the composition stays in view.
 
 ```js
 if (keys.ArrowLeft || keys.a) offsetX -= ms;
 if (keys.ArrowRight || keys.d) offsetX += ms;
 ```
 
-Discrete actions stay event-based: R resets the offset, Space or P pauses, C re-randomises the point colours, and the buttons mirror all three. Brightness and speed sliders behave like the reference program, scaling output intensity and the animation clock.
+Discrete actions use event handlers. R resets the offset, Space or P pauses, and C re-randomises the point colours. Buttons mirror these actions. Brightness and speed sliders scale output intensity and the animation clock.
 
-## Challenge A: primitive selector
+## Challenge A | Primitive selector
 
-Three vertices drawn three ways. The Triangle, Points, and Lines buttons only change the first argument of `drawArrays`; the buffer and the shaders never change. Points render at size 26 so the three dots are easy to see, and the triangle gets its bright outline while the other modes do not. The lesson is that assembly is a draw-time choice.
+The Triangle, Points, and Lines buttons draw the same three vertices in different modes. They change the first argument to `drawArrays`. The buffer and shaders stay the same. Points use size 26, and only the triangle has an outline.
 
-## Challenge B: colour control
+## Challenge B | Colour control
 
 One triangle whose three corners start red, green, and blue. The colour buttons rewrite the colour half of the buffer, while the brightness slider only scales the global uniform, which keeps the data-versus-parameter distinction visible. Random shuffles all three corners at once, and pressing it several times is the fastest way to see interpolation at work. The outline follows at a fixed step above the fill so the edge stays legible at any brightness.
 
-## Challenge C: spawn primitive
+## Challenge C | Spawn a primitive
 
-Each click converts the cursor to NDC, appends one vertex with the next palette colour, and re-uploads a dynamic buffer capped at thirty points. Clear empties the array. The whole feature is three ideas: convert, append, redraw.
+Each click converts the pointer to NDC and appends a vertex in the next palette colour. The dynamic buffer holds at most 30 points. Clear empties the array.
 
-## Challenge D: multiple moving objects
+## Challenge D | Multiple moving objects
 
 Three identical triangles with three velocities and three brightness levels share one buffer and one program. Each carries its own offset, and the bounce test accounts for the triangle's half size, flipping velocity when a corner would cross NDC ±1 (offsets clamp at ±0.85 horizontally and -0.88 to 0.84 vertically). Same code path, different numbers, different motion.
 
-## Challenge E: procedural pattern
+## Challenge E | Procedural pattern
 
 No vertex is typed by hand. One loop builds a dim 10 by 4 dotted grid along the bottom, and a second loop builds a bright centred ring above it with cosine and sine around (0, 0.45) at radius 0.28. The gap between them is deliberate so nothing collides. Two loops, two draw calls, and changing one number reshapes the entire composition, which is the whole point of procedural geometry.
 
-## Challenge F: uniforms and HUD
+## Challenge F | Uniforms and HUD
 
 One small triangle drawn three times with brightness 0.35, 1.0, and 1.6 and wave 0.0, 0.03, and 0.06. It is the clearest proof that one program serves many objects. The geometry and the shaders never change, only the uniforms sent before each draw. The overlay box is plain HTML positioned over the canvas, because WebGL has no text rendering. It reports the three uniform sets, the global slider, and the pause state every frame.
 
@@ -152,25 +152,25 @@ One small triangle drawn three times with brightness 0.35, 1.0, and 1.6 and wave
 
 | Requirement | Where it is implemented |
 |---|---|
-| WebGL2 context | Every canvas via `initGL()`; a message replaces the canvas if unavailable |
+| WebGL2 context | Every canvas uses `initGL()`. A message replaces the canvas if WebGL2 is unavailable. |
 | Shader source in `<script>` tags | `vertex-shader` and `fragment-shader` blocks in `index.html`, GLSL ES 3.00 |
 | At least 2 attributes | `a_position` (vec2) and `a_color` (vec3) on every canvas |
-| At least 4 uniforms | Six: `u_time`, `u_offset`, `u_pointSize`, `u_waveAmount`, `u_brightness`, `u_globalBrightness` |
+| At least 4 uniforms | Six, `u_time`, `u_offset`, `u_pointSize`, `u_waveAmount`, `u_brightness`, and `u_globalBrightness` |
 | At least 1 varying | `v_color`, `out` in the vertex shader and `in` in the fragment shader |
-| VAO plus interleaved data | One VAO per canvas; stride of five floats with position and colour offsets |
+| VAO plus interleaved data | One VAO per canvas. The stride is five floats, with separate position and colour offsets. |
 | At least 4 draw calls | The main canvas issues 15+, each challenge at least 2 |
-| At least 3 primitive types | Seven: `TRIANGLES`, `POINTS`, `LINES`, `LINE_STRIP`, `LINE_LOOP`, `TRIANGLE_STRIP`, `TRIANGLE_FAN` |
+| At least 3 primitive types | Seven, `TRIANGLES`, `POINTS`, `LINES`, `LINE_STRIP`, `LINE_LOOP`, `TRIANGLE_STRIP`, and `TRIANGLE_FAN` |
 | At least 3 colours | Five palette colours plus red-green-blue, with interpolation visible wherever corners differ |
-| At least 1 simple animation | Wave, three drifting triangles, bouncing movers, procedural ring shimmer; no MVP matrix anywhere |
+| At least 1 simple animation | Wave, three drifting triangles, bouncing movers, and procedural ring shimmer. No MVP matrix is used. |
 | At least 1 keyboard or mouse interaction | State-based WASD/arrows, R/Space/C/P, drag-to-draw with ghost, click-to-spawn, sliders, toggles |
-| No MVP, lighting, or textures | Movement is offsets and sine waves only; colour is vertex colour times uniforms |
+| No MVP, lighting, or textures | Movement uses offsets and sine waves. Colour is vertex colour multiplied by uniforms. |
 | Structured code and clear names | One module per canvas plus `initGL`, `setupInterleaved`, `setUniforms`, `drawScene`, `render` |
 
 ## Analysis Questions
 
 ### Why does WebGL use NDC?
 
-WebGL uses Normalized Device Coordinates (NDC) so that the same vertex data renders identically regardless of the canvas size. Both axes range from -1 to 1, with the y-axis pointing upward. The GPU requires a standardized coordinate space that is independent of pixel dimensions. The conversion happens at the boundary: pixel x is converted to `(x / width) * 2 - 1`, and pixel y is converted to `1 - (y / height) * 2`.
+WebGL uses Normalized Device Coordinates (NDC) so the same vertex data renders identically at different canvas sizes. Both axes range from -1 to 1, with the y-axis pointing upward. The GPU uses this coordinate space independently of pixel dimensions. At the canvas boundary, pixel x converts to `(x / width) * 2 - 1`, while pixel y converts to `1 - (y / height) * 2`.
 
 ### What is the function of Float32Array?
 
@@ -202,7 +202,7 @@ A single triangle with three vertices can cover thousands of pixels. Every cover
 
 ### What does `gl.TRIANGLES` mean?
 
-`gl.TRIANGLES` tells the primitive assembly stage to group every three vertices into one independent triangle. The first triangle uses vertices 0, 1, and 2; the next uses vertices 3, 4, and 5; and so on. It is the most basic filled primitive.
+`gl.TRIANGLES` tells the primitive assembly stage to group every three vertices into one independent triangle. The first uses vertices 0, 1, and 2. The next uses vertices 3, 4, and 5. It is the most basic filled primitive.
 
 ### Why is a rectangle represented using triangles?
 
@@ -281,7 +281,7 @@ The hardest part to internalise was the interleaved layout, because the stride a
 
 ## Running it
 
-Open `index.html` directly in any modern browser. If you prefer a local server, from this folder run:
+Open `index.html` directly in any modern browser. To use a local server, run these commands from this folder.
 
 ```
 python -m http.server 8000
